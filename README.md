@@ -13,21 +13,71 @@ Mix Copilot is a desktop application with a Python API backend. This repository 
 
 ## Prerequisites
 
-- [uv](https://docs.astral.sh/uv/) (it selects Python 3.13 from `.python-version`)
+- Python 3.13 and [uv](https://docs.astral.sh/uv/); install instructions are below.
 - Node.js 20 or newer with npm (CI uses Node.js 22)
 - Rust stable and the platform prerequisites required by [Tauri](https://tauri.app/start/prerequisites/)
 - Docker and the Docker Compose plugin, only for the containerized backend
 
+## Development Environment
+
+Mix Copilot uses Python 3.13 and uv. On macOS, install both with Homebrew. Homebrew's Python 3.13 formula is versioned, so add its `libexec/bin` directory to `PATH` to make `python3` resolve to the Homebrew version.
+
+First ensure Homebrew is available in the shell. On Apple Silicon:
+
+```sh
+eval "$(/opt/homebrew/bin/brew shellenv)"
+```
+
+On an Intel Mac:
+
+```sh
+eval "$(/usr/local/bin/brew shellenv)"
+```
+
+Then install the required tools and update the current shell's path:
+
+```sh
+brew install python@3.13
+brew install uv
+export PATH="$(brew --prefix python@3.13)/libexec/bin:$(brew --prefix)/bin:$PATH"
+```
+
+To make the Homebrew path setup persist across terminal sessions, add the matching `brew shellenv` command above to `~/.zprofile`. Confirm the selected tools:
+
+```sh
+which python3
+python3 --version
+which uv
+uv --version
+```
+
+The Python version should be 3.13 or newer. The repository's `.python-version` also tells uv to use Python 3.13 for the project environment.
+
+## Первоначальная настройка
+
+Run the following commands from the repository root after installing Homebrew, Python, and uv:
+
+```sh
+brew install python@3.13
+brew install uv
+uv sync --all-groups
+source .venv/bin/activate
+pre-commit install
+make check
+```
+
+If Python 3.13 and uv are already installed, the `brew install` commands can be skipped. `uv sync --all-groups` installs the project and all development dependencies from `pyproject.toml`; no manual pip installation is needed. The virtual environment activation makes the `pre-commit` command available in the current shell.
+
 ## Local development
 
-Install uv using the [official installation instructions](https://docs.astral.sh/uv/getting-started/installation/). Then, from the repository root, install all project and development dependencies and run the complete backend check suite:
+From the repository root, install all project and development dependencies and run the complete backend check suite:
 
 ```sh
 uv sync --all-groups
 make check
 ```
 
-The Makefile also provides `make install`, `make lint`, `make typecheck`, `make test`, and `make format`. `make check` runs lint and format verification, mypy, and pytest with coverage.
+The Makefile also provides `make install`, `make lint`, `make typecheck`, `make test`, and `make format`. `make check` runs `ruff check .`, `mypy .`, and `pytest`. `make format` applies Ruff formatting and safe lint fixes.
 
 ## Development Workflow
 

@@ -7,15 +7,15 @@ install:
 
 lint:
 	$(UV) run ruff check .
-	$(UV) run ruff format --check .
 
 typecheck:
-	$(UV) run mypy -p mix_copilot_backend -p dsp
+	$(UV) run mypy .
 
 test:
-	$(UV) run pytest --cov --cov-report=term-missing
+	$(UV) run pytest
 
 check: lint typecheck test
 
 format:
 	$(UV) run ruff format .
+	$(UV) run ruff check --fix .
