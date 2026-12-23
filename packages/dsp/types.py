@@ -3,17 +3,23 @@
 Array aliases:
 
 * ``AudioSamples`` is the general audio sample array type.
+* ``AudioSignal`` is the input and output type shared by the FFT engine.
 * ``MonoSamples`` and ``StereoSamples`` describe one- and two-channel samples.
 * ``FrequencyBins`` contains frequency coordinates for spectral data.
 * ``MagnitudeSpectrum`` and ``PhaseSpectrum`` contain spectral magnitude and
   phase values, respectively; phase is represented in radians.
+* ``ComplexSpectrum`` contains complex64 FFT coefficients, and
+  ``WindowSamples`` contains float32 window coefficients.
+* ``Spectrum`` groups one-sided FFT coefficients and their typed metadata.
 
-Every alias is a NumPy ``NDArray`` with ``numpy.float32`` elements. These
-aliases do not enforce a particular number of dimensions, channel shape, or
-sampling rate. The enums describe metadata categories only. This module does
-not load, transform, or analyze audio data.
+All aliases are NumPy ``NDArray`` types. Audio, frequency, magnitude, phase,
+and window arrays use ``numpy.float32``; complex FFT coefficients use
+``numpy.complex64``. The aliases do not enforce dimensions, channel shape, or
+sampling rate. Enums describe metadata categories only. This module does not
+load, transform, or analyze audio data.
 """
 
+from dataclasses import dataclass
 from enum import Enum
 
 import numpy as np
@@ -25,6 +31,9 @@ StereoSamples = NDArray[np.float32]
 FrequencyBins = NDArray[np.float32]
 MagnitudeSpectrum = NDArray[np.float32]
 PhaseSpectrum = NDArray[np.float32]
+WindowSamples = NDArray[np.float32]
+ComplexSpectrum = NDArray[np.complex64]
+AudioSignal = AudioSamples
 
 
 class AudioFormat(str, Enum):  # noqa: UP042 -- preserve public enum string behavior
@@ -68,14 +77,38 @@ class WindowFunction(str, Enum):  # noqa: UP042 -- preserve public enum string b
     RECTANGULAR = "rectangular"
 
 
+@dataclass(frozen=True, slots=True)
+class Spectrum:
+    """One-sided real FFT result and the metadata needed to invert it.
+
+    Coefficients, magnitude, and phase have shape ``(frequency_bins, channels)``.
+    Mono signals use one column and stereo signals use two. ``original_shape``
+    preserves the input's one-dimensional mono or two-dimensional channel-last
+    layout for inverse transformation.
+    """
+
+    frequency_bins: FrequencyBins
+    coefficients: ComplexSpectrum
+    magnitude: MagnitudeSpectrum
+    phase: PhaseSpectrum
+    sample_rate: int
+    window: WindowFunction
+    channel_layout: ChannelLayout
+    original_shape: tuple[int, ...]
+
+
 __all__ = [
     "AudioFormat",
+    "AudioSignal",
     "AudioSamples",
     "ChannelLayout",
+    "ComplexSpectrum",
     "FrequencyBins",
     "MagnitudeSpectrum",
     "MonoSamples",
     "PhaseSpectrum",
+    "Spectrum",
     "StereoSamples",
+    "WindowSamples",
     "WindowFunction",
 ]
