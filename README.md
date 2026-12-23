@@ -6,7 +6,8 @@ Mix Copilot is a desktop application with a Python API backend. This repository 
 
 - `apps/backend/` — FastAPI service and API tests.
 - `apps/desktop/` — Tauri 2 shell with React and TypeScript.
-- `packages/` — reserved package boundaries for AI, core, DSP, rules, schemas, and shared code.
+- `packages/dsp/` — the importable `dsp` package with NumPy-backed audio sample and spectrum type aliases and DSP enums.
+- Other `packages/` directories — reserved package boundaries for AI, core, rules, schemas, and shared code.
 - `docs/` — product and architecture specifications.
 - `.ai/` — repository guidance for coding agents.
 

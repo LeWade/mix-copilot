@@ -12,6 +12,7 @@ license = { text = "MIT" }
 authors = [{ name = "Mix Copilot contributors" }]
 dependencies = [
     "fastapi>=0.115,<1.0",
+    "numpy>=2.2,<3.0",
     "uvicorn[standard]>=0.34,<1.0",
 ]
 
@@ -27,7 +28,7 @@ dev = [
 [tool.ruff]
 line-length = 88
 target-version = "py313"
-src = ["apps/backend/src"]
+src = ["apps/backend/src", "packages"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
@@ -36,13 +37,17 @@ select = ["E", "F", "I", "UP", "B"]
 python_version = "3.13"
 strict = true
 mypy_path = "apps/backend/src"
-packages = ["mix_copilot_backend"]
+packages = ["mix_copilot_backend", "dsp"]
 warn_unreachable = true
 
 [tool.pytest.ini_options]
-testpaths = ["apps/backend/tests"]
-pythonpath = ["apps/backend/src"]
+testpaths = ["apps/backend/tests", "packages/dsp/tests"]
+pythonpath = ["apps/backend/src", "packages"]
 addopts = "-ra --strict-markers"
 
-[tool.setuptools.packages.find]
-where = ["apps/backend/src"]
+[tool.setuptools]
+packages = ["mix_copilot_backend", "dsp"]
+package-dir = { mix_copilot_backend = "apps/backend/src/mix_copilot_backend", dsp = "packages/dsp" }
+
+[tool.setuptools.package-data]
+dsp = ["py.typed"]

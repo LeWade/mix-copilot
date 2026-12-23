@@ -18,7 +18,7 @@ jobs:
       - run: uv sync --all-groups
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run mypy apps/backend/src
+      - run: uv run mypy -p mix_copilot_backend -p dsp
       - run: uv run pytest
 
   desktop:
