@@ -18,6 +18,7 @@ Status: Draft. Completed work below describes the current implementation; planne
 - [x] DSP-012 Spectrum Analyzer — dtype-preserving offline and overlapping streaming FFT analysis with optional exponential magnitude averaging.
 - [x] DSP-013 True Peak Meter — BS.1770 Annex 2 polyphase FIR oversampling with sample and inter-sample peak reporting for mono/stereo streams.
 - [x] DSP-014 Loudness Normalizer — target-LUFS gain staging with true-peak ceiling enforcement, optional limiter use, and offline/streaming operation.
+- [x] DSP-015 Oversampling Engine — stateful polyphase FIR interpolation and decimation with mono/stereo float32/float64 support.
 
 ## Proposed next work
 

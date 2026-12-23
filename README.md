@@ -22,6 +22,7 @@ DSP implementation and module relationships are described in [DSP_ARCHITECTURE.m
 - Measure sample peak, provisional true peak, RMS, and linear crest factor.
 - Measure BS.1770 oversampled true peak with 4x or 8x polyphase FIR interpolation for mono/stereo float32 or float64 audio, offline or across streaming blocks.
 - Normalize offline signals and streaming blocks toward an integrated-LUFS target with gain bounds and a true-peak ceiling, optionally using the limiter.
+- Oversample and decimate mono/stereo float32/float64 audio at 1x, 2x, 4x, or 8x with polyphase FIR filters and latency reporting.
 - Measure integrated, short-term, and momentary LUFS for mono/stereo at 44.1, 48, 88.2, and 96 kHz.
 - Design and apply Butterworth filters and typed multi-band parametric EQ to mono or stereo, including stateful block-by-block IIR processing.
 - Compress mono/stereo audio with configurable peak/RMS detection, knee, linked or dual-mono channels, lookahead, makeup gain, dry/wet mix, and bypass.

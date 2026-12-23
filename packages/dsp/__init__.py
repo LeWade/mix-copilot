@@ -39,6 +39,12 @@ from .loudness_normalizer import (
     LoudnessNormalizerSettings,
 )
 from .lufs import LUFSAnalysis, LUFSAnalyzer
+from .oversampling import (
+    OversamplingEngine,
+    OversamplingFactor,
+    OversamplingResult,
+    OversamplingSettings,
+)
 from .parametric_eq import EQBand, EQBandType, ParametricEQ
 from .spectrum import (
     AveragingMode,
@@ -115,6 +121,10 @@ __all__ = [
     "MagnitudeSpectrum",
     "Metadata",
     "MonoSamples",
+    "OversamplingEngine",
+    "OversamplingFactor",
+    "OversamplingResult",
+    "OversamplingSettings",
     "PhaseSpectrum",
     "ParametricEQ",
     "PeakBins",
