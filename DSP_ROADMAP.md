@@ -19,6 +19,7 @@ Status: Draft. Completed work below describes the current implementation; planne
 - [x] DSP-013 True Peak Meter — BS.1770 Annex 2 polyphase FIR oversampling with sample and inter-sample peak reporting for mono/stereo streams.
 - [x] DSP-014 Loudness Normalizer — target-LUFS gain staging with true-peak ceiling enforcement, optional limiter use, and offline/streaming operation.
 - [x] DSP-015 Oversampling Engine — stateful polyphase FIR interpolation and decimation with mono/stereo float32/float64 support.
+- [x] DSP-016 Master Bus Pipeline — ordered composition of input/output gain, EQ, compressor, limiter, loudness normalization, and analysis stages.
 
 ## Proposed next work
 

@@ -39,6 +39,14 @@ from .loudness_normalizer import (
     LoudnessNormalizerSettings,
 )
 from .lufs import LUFSAnalysis, LUFSAnalyzer
+from .master_pipeline import (
+    MasterPipeline,
+    MasterPipelineAnalysis,
+    MasterPipelineResult,
+    MasterPipelineSettings,
+    MasterStage,
+    ParametricEQSettings,
+)
 from .oversampling import (
     OversamplingEngine,
     OversamplingFactor,
@@ -119,6 +127,11 @@ __all__ = [
     "InvalidFilterSpecError",
     "InvalidFilterCoefficientsError",
     "MagnitudeSpectrum",
+    "MasterPipeline",
+    "MasterPipelineAnalysis",
+    "MasterPipelineResult",
+    "MasterPipelineSettings",
+    "MasterStage",
     "Metadata",
     "MonoSamples",
     "OversamplingEngine",
@@ -127,6 +140,7 @@ __all__ = [
     "OversamplingSettings",
     "PhaseSpectrum",
     "ParametricEQ",
+    "ParametricEQSettings",
     "PeakBins",
     "Spectrum",
     "SpectrumAnalysis",

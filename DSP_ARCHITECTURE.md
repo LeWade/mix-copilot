@@ -12,6 +12,7 @@ Status: Draft. This document describes the current implementation in `packages/d
 - `true_peak.py` — sample and oversampled true-peak metering with polyphase FIR state across blocks.
 - `loudness_normalizer.py` — LUFS target gain staging with true-peak ceiling checks, optional limiting, and dtype-preserving offline/block APIs.
 - `oversampling.py` — stateful polyphase FIR interpolation/decimation with latency reporting and offline compensation.
+- `master_pipeline.py` — ordered master-bus composition of existing gain, EQ, dynamics, loudness, and analysis modules.
 - `loudness.py` — aggregate amplitude metrics.
 - `filters.py` — Butterworth filter design/application through `scipy.signal`.
 - `filter_processor.py` — stateful causal SOS IIR processing for mono/stereo offline calls or consecutive blocks.
@@ -68,6 +69,11 @@ LoudnessNormalizerSettings
 OversamplingSettings
   -> OversamplingEngine.process(offline signal) or process_block
   -> polyphase anti-imaging FIR -> high-rate signal -> anti-alias FIR decimator
+
+MasterPipelineSettings
+  -> MasterPipeline.process(offline signal) or process_block
+  -> input gain -> ParametricEQ -> Compressor -> Limiter -> LoudnessNormalizer
+  -> output gain -> LUFS / peak / spectrum analysis
 ```
 
 ## Contracts and relationships
@@ -91,6 +97,8 @@ The FFT engine uses float32 samples, complex64 coefficients, and float32 frequen
 `LoudnessNormalizer` measures each complete offline signal or streaming block with `LUFSAnalyzer`, computes gain toward a configured integrated-LUFS target, and checks the requested gain against input true peak using `TruePeakMeter`. Gain is bounded by the configured minimum and maximum. If `use_limiter` is enabled and requested gain would exceed the true-peak ceiling, it invokes `Limiter` and verifies the result with another true-peak measurement; otherwise gain is reduced to stay under the ceiling. `normalize` resets and processes the complete signal. `process_block` retains meter and limiter state between calls, but measures each input block independently. Both APIs preserve mono/stereo channel layout and float32/float64 output dtype. Silence receives unity gain.
 
 `OversamplingEngine` uses a windowed low-pass FIR split into polyphase interpolation branches and a stateful decimation FIR. It returns an original-rate round-trip signal and the interpolated high-rate signal. Factors 1x, 2x, 4x, and 8x are supported. Both FIR delay lines persist between streaming blocks; stream channel count and dtype are locked until reset. Linear-phase FIR is the default, with optional minimum-phase conversion. Offline processing can align the decimated signal by removing the calculated round-trip delay and padding the end. Streaming processing reports, but does not remove, its fixed algorithmic delay.
+
+`MasterPipeline` composes existing processors in a fixed order, with independent runtime stage switches and whole-pipeline bypass. It supports offline reset-and-process calls and stateful block calls. Float64 input is converted to float32 for existing float32-only processors, then converted back to float64 at the stage boundary. Analysis includes LUFS, sample and true peak, gain reduction, and spectrum. LRA is a `None` placeholder because it is not implemented. Reported latency is the sum of enabled compressor and limiter lookahead frames; filter phase delay and normalizer timing are not included.
 
 `FilterDesigner` validates `FilterSpec`, designs Butterworth SOS coefficients with `scipy.signal.butter` or parametric biquad SOS coefficients for EQ responses, then applies `scipy.signal.sosfiltfilt` along axis 0 so stereo channels are filtered independently. Output dtype and shape match the input. Very short inputs may fail the zero-phase padding requirement with `FilterApplicationError`.
 
