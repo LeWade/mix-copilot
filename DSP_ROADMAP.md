@@ -21,6 +21,7 @@ Status: Draft. Completed work below describes the current implementation; planne
 - [x] DSP-015 Oversampling Engine — stateful polyphase FIR interpolation and decimation with mono/stereo float32/float64 support.
 - [x] DSP-016 Master Bus Pipeline — ordered composition of input/output gain, EQ, compressor, limiter, loudness normalization, and analysis stages.
 - [x] DSP-017 End-to-End Validation — deterministic integration and regression coverage for program material, complete master chains, streaming, and numerical safety.
+- [x] DSP-018 Performance Benchmark Suite — standalone deterministic processor matrix with platform-stamped Markdown, CSV, and JSON reports.
 
 ## Proposed next work
 

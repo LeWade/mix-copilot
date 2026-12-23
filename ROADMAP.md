@@ -20,7 +20,7 @@ Specify and validate rule-based and AI-assisted recommendations before implement
 
 ## DSP foundation — initial scope complete
 
-DSP-001 through DSP-017 provide core audio types, WAV loading, FFT/IFFT, offline/streaming spectrum analysis, amplitude, LUFS and oversampled true-peak measurements, loudness normalization, general-purpose oversampling, filters, stateful IIR processing, parametric EQ, dynamics compression, sample-peak limiting, master-bus composition, and end-to-end validation. See [DSP_ROADMAP.md](DSP_ROADMAP.md) for current limits and proposed next work.
+DSP-001 through DSP-018 provide core audio types, WAV loading, FFT/IFFT, offline/streaming spectrum analysis, amplitude, LUFS and oversampled true-peak measurements, loudness normalization, general-purpose oversampling, filters, stateful IIR processing, parametric EQ, dynamics compression, sample-peak limiting, master-bus composition, end-to-end validation, and standalone performance benchmarks. See [DSP_ROADMAP.md](DSP_ROADMAP.md) for current limits and proposed next work.
 
 ## Release readiness — planned
 

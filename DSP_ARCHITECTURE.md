@@ -119,4 +119,8 @@ The FFT engine uses float32 samples, complex64 coefficients, and float32 frequen
 ## End-to-end validation
 
 `packages/dsp/tests/test_end_to_end.py` exercises the composed master pipeline with empty and full chains, individual processing stages, streaming and offline calls, mono/stereo and float32/float64 signals, oversampling, representative program material, gain extremes, and deterministic reset behavior. The suite validates output finiteness, shape, dtype, limiter sample ceiling, normalizer true-peak ceiling, LUFS target tolerance, and reported oversampling delay. LRA remains explicitly unavailable and is asserted as a placeholder rather than inferred.
+
+## Benchmark infrastructure
+
+The top-level `benchmarks/` package is a standalone tooling package and does not add benchmark code to `packages/dsp/`. It discovers processor modules, generates fixed-seed signal blocks, runs the mono/stereo, sample-rate, and block-size matrix sequentially, and exports timestamped Markdown/CSV/JSON reports. Timing uses `perf_counter_ns`; unsupported rates in existing processors are represented by explicit skipped rows.
 - Magnitude normalization and window-compensated spectral amplitudes are not provided.
