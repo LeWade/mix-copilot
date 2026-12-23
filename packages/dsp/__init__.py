@@ -10,6 +10,12 @@ from .audio_loader import (
     UnsupportedFormatError,
 )
 from .fft import FFTEngine, create_window
+from .filter_processor import (
+    FilterProcessor,
+    FilterProcessorError,
+    FilterStateError,
+    InvalidFilterCoefficientsError,
+)
 from .filters import (
     FilterApplicationError,
     FilterDesigner,
@@ -56,6 +62,9 @@ __all__ = [
     "FilterCoefficients",
     "FilterDesigner",
     "FilterError",
+    "FilterProcessor",
+    "FilterProcessorError",
+    "FilterStateError",
     "FilterSpec",
     "FilterType",
     "FrequencyBins",
@@ -64,6 +73,7 @@ __all__ = [
     "LUFSAnalysis",
     "LUFSAnalyzer",
     "InvalidFilterSpecError",
+    "InvalidFilterCoefficientsError",
     "MagnitudeSpectrum",
     "Metadata",
     "MonoSamples",

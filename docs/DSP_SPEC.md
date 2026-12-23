@@ -30,9 +30,11 @@ This specification records the implemented DSP surface and its current limitatio
 
 `FilterDesigner` designs Butterworth LowPass, HighPass, and BandPass filters from `FilterSpec` and applies them through `scipy.signal.sosfiltfilt` on the frames axis. Filter coefficients use second-order sections. Cutoffs must be strictly between zero and Nyquist; band-pass cutoffs must satisfy `low < high`. Application is zero-phase, keeps channels independent, and preserves shape and float32 dtype. Inputs shorter than SciPy's padding requirement raise `FilterApplicationError`.
 
+`FilterProcessor` accepts float64 SOS coefficients returned by `FilterDesigner.design` and applies causal filtering with SciPy's stateful SOS routine. `process(samples)` retains delay state between consecutive float32 mono/stereo blocks; concatenated block output matches one call over the full signal. `process_offline(samples)` resets to zero state before filtering the complete signal, and `reset()` clears delay state. Channel count must stay fixed until reset. Coefficients must be finite, have shape `(sections, 6)`, have non-zero `a0`, and have all section poles strictly inside the unit circle. Invalid coefficients raise `InvalidFilterCoefficientsError`; changing channel count raises `FilterStateError`.
+
 ## Quality and performance
 
-Unit tests cover WAV input cases, FFT/IFFT, windows, spectral peaks and dimensions, loudness metrics, silence, filter responses, parameters, and mono/stereo handling. Reference quality targets, performance budgets, and large-file memory requirements remain to be specified.
+Unit tests cover WAV input cases, FFT/IFFT, windows, spectral peaks and dimensions, loudness metrics, silence, filter responses and parameters, IIR impulse response, streaming block equivalence, state continuity, mono/stereo parity, and numerical stability. Reference quality targets, performance budgets, and large-file memory requirements remain to be specified.
 
 ## Errors and edge cases
 

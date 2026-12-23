@@ -11,6 +11,7 @@ Status: Draft. Completed work below describes the current implementation; planne
 - [x] DSP-005 Loudness Analyzer — sample peak, provisional true peak, RMS, and linear crest factor.
 - [x] DSP-006 Digital Filters — Butterworth low-pass, high-pass, and band-pass design and application through `scipy.signal`.
 - [x] DSP-007 LUFS Meter — BS.1770 K-weighted integrated, short-term, and momentary loudness for mono and stereo at common sample rates.
+- [x] DSP-008 IIR Processing Engine — stateful causal SOS filtering for offline and streaming mono/stereo blocks.
 
 ## Proposed next work
 
@@ -23,6 +24,7 @@ Status: Draft. Completed work below describes the current implementation; planne
 
 - The loader supports WAV containers and the PCM or floating-point subtypes documented in `docs/DSP_SPEC.md`.
 - FFT and spectrum arrays use one-sided real transforms; magnitude values are currently unnormalized.
+- `FilterDesigner.apply` is zero-phase offline filtering; `FilterProcessor` is causal and preserves state across streaming blocks.
 - Non-rectangular FFT windows are lossy; IFFT returns the windowed signal.
 - Loudness metrics aggregate all samples across channels. True Peak is not oversampled.
 - Loudness Range, resampling, and processing layouts beyond mono and stereo are not implemented.

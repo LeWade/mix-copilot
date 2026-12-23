@@ -20,7 +20,7 @@ DSP implementation and module relationships are described in [DSP_ARCHITECTURE.m
 - Analyze frequency bins, magnitude, and phase using the shared FFT engine.
 - Measure sample peak, provisional true peak, RMS, and linear crest factor.
 - Measure integrated, short-term, and momentary LUFS for mono/stereo at 44.1, 48, 88.2, and 96 kHz.
-- Design and apply Butterworth low-pass, high-pass, and band-pass filters independently to mono or stereo channels.
+- Design and apply Butterworth low-pass, high-pass, and band-pass filters independently to mono or stereo channels, including stateful block-by-block IIR processing.
 
 The current DSP implementation does not provide oversampled true peak, Loudness Range, resampling, or multichannel processing. See [docs/DSP_SPEC.md](docs/DSP_SPEC.md) for implemented contracts and limitations.
 
