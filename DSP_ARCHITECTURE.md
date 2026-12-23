@@ -40,7 +40,9 @@ FilterSpec
 
 The FFT engine uses float32 samples, complex64 coefficients, and float32 frequency, magnitude, and phase arrays. Rectangular-window FFT/IFFT restores the source within float32 precision. Other windows return the windowed signal after IFFT because windowing is lossy.
 
-`LoudnessAnalyzer` computes aggregate sample peak, RMS, and linear crest factor over all samples and channels. Its true-peak field currently equals sample peak; oversampling is not implemented. LUFS is not implemented.
+`LoudnessAnalyzer` computes aggregate sample peak, RMS, and linear crest factor over all samples and channels. Its true-peak field currently equals sample peak; oversampling is not implemented.
+
+`LUFSAnalyzer` applies the BS.1770 K-weighting stages per channel, then calculates 400 ms momentary loudness, 3 s short-term loudness, and integrated loudness using 400 ms blocks with 75% overlap plus absolute and relative gates. It supports mono/stereo at 44.1, 48, 88.2, and 96 kHz. Short input uses its full available duration for momentary/short-term output; gated silence is negative infinity. LRA and multichannel weighting are not implemented.
 
 `FilterDesigner` validates `FilterSpec`, designs Butterworth SOS coefficients with `scipy.signal.butter`, then applies `scipy.signal.sosfiltfilt` along axis 0 so stereo channels are filtered independently. Output dtype and shape match the input. Very short inputs may fail the zero-phase padding requirement with `FilterApplicationError`.
 
@@ -48,5 +50,5 @@ The FFT engine uses float32 samples, complex64 coefficients, and float32 frequen
 
 - Processing modules support mono and stereo; multichannel processing is not implemented.
 - Only WAV file loading is supported. Resampling and channel conversion are not provided.
-- True Peak oversampling and LUFS metering are not implemented.
+- True Peak oversampling and Loudness Range (LRA) are not implemented.
 - Magnitude normalization and window-compensated spectral amplitudes are not provided.

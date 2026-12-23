@@ -1,6 +1,6 @@
 # Mix Copilot
 
-Mix Copilot is a desktop application with a Python API backend and an initial DSP library. The DSP package includes WAV loading, NumPy FFT and spectrum analysis, amplitude loudness metrics, and Butterworth filters. LUFS, oversampled true peak, and multichannel processing remain unimplemented. Product and subsystem documents in `docs/` are Draft.
+Mix Copilot is a desktop application with a Python API backend and an initial DSP library. The DSP package includes WAV loading, NumPy FFT and spectrum analysis, amplitude and BS.1770 LUFS measurements, and Butterworth filters. Oversampled true peak, Loudness Range, and multichannel processing remain unimplemented. Product and subsystem documents in `docs/` are Draft.
 
 ## Repository layout
 
@@ -19,9 +19,10 @@ DSP implementation and module relationships are described in [DSP_ARCHITECTURE.m
 - Compute one-sided mono/stereo real FFTs and inverse transforms with Hann, Hamming, Blackman, or rectangular windows.
 - Analyze frequency bins, magnitude, and phase using the shared FFT engine.
 - Measure sample peak, provisional true peak, RMS, and linear crest factor.
+- Measure integrated, short-term, and momentary LUFS for mono/stereo at 44.1, 48, 88.2, and 96 kHz.
 - Design and apply Butterworth low-pass, high-pass, and band-pass filters independently to mono or stereo channels.
 
-The current DSP implementation does not provide LUFS, oversampled true peak, resampling, or multichannel processing. See [docs/DSP_SPEC.md](docs/DSP_SPEC.md) for implemented contracts and limitations.
+The current DSP implementation does not provide oversampled true peak, Loudness Range, resampling, or multichannel processing. See [docs/DSP_SPEC.md](docs/DSP_SPEC.md) for implemented contracts and limitations.
 
 ## Prerequisites
 

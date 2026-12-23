@@ -10,14 +10,14 @@ Status: Draft. Completed work below describes the current implementation; planne
 - [x] DSP-004 Spectrum Analyzer — frequency bins, magnitude, and phase delegated to the FFT engine.
 - [x] DSP-005 Loudness Analyzer — sample peak, provisional true peak, RMS, and linear crest factor.
 - [x] DSP-006 Digital Filters — Butterworth low-pass, high-pass, and band-pass design and application through `scipy.signal`.
+- [x] DSP-007 LUFS Meter — BS.1770 K-weighted integrated, short-term, and momentary loudness for mono and stereo at common sample rates.
 
 ## Proposed next work
 
 1. Implement oversampling-based true-peak measurement; the current value is the sample peak.
-2. Specify and implement LUFS metering, including weighting, channel handling, gating, and validation against a chosen standard.
-3. Decide and implement consistent multichannel support. The current loader can read channel counts beyond two, while FFT, spectrum analysis, loudness, and filters accept mono or stereo.
-4. Define resampling and channel-conversion requirements before adding those operations.
-5. Establish reference audio fixtures, accuracy tolerances, performance budgets, and cross-platform validation for DSP outputs.
+2. Decide and implement consistent multichannel support. The current loader can read channel counts beyond two, while FFT, spectrum analysis, loudness, filters, and LUFS accept mono or stereo.
+3. Define resampling and channel-conversion requirements before adding those operations.
+4. Establish reference audio fixtures, accuracy tolerances, performance budgets, and cross-platform validation for DSP outputs.
 
 ## Current boundaries
 
@@ -25,4 +25,4 @@ Status: Draft. Completed work below describes the current implementation; planne
 - FFT and spectrum arrays use one-sided real transforms; magnitude values are currently unnormalized.
 - Non-rectangular FFT windows are lossy; IFFT returns the windowed signal.
 - Loudness metrics aggregate all samples across channels. True Peak is not oversampled.
-- LUFS, resampling, and processing layouts beyond mono and stereo are not implemented.
+- Loudness Range, resampling, and processing layouts beyond mono and stereo are not implemented.

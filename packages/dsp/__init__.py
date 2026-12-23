@@ -19,6 +19,7 @@ from .filters import (
     InvalidFilterSpecError,
 )
 from .loudness import LoudnessAnalyzer
+from .lufs import LUFSAnalysis, LUFSAnalyzer
 from .spectrum_analyzer import SpectrumAnalyzer
 from .types import (
     AudioFormat,
@@ -60,6 +61,8 @@ __all__ = [
     "FrequencyBins",
     "LoudnessAnalysis",
     "LoudnessAnalyzer",
+    "LUFSAnalysis",
+    "LUFSAnalyzer",
     "InvalidFilterSpecError",
     "MagnitudeSpectrum",
     "Metadata",

@@ -22,7 +22,9 @@ This specification records the implemented DSP surface and its current limitatio
 
 ### Loudness
 
-`LoudnessAnalyzer` returns aggregate peak, true peak, RMS, linear crest factor, and channel layout. Metrics aggregate all samples across all input channels. Silence returns zero crest factor. True Peak currently equals sample peak; oversampling has not been implemented. LUFS is not implemented.
+`LoudnessAnalyzer` returns aggregate peak, true peak, RMS, linear crest factor, and channel layout. Metrics aggregate all samples across all input channels. Silence returns zero crest factor. True Peak currently equals sample peak; oversampling has not been implemented.
+
+`LUFSAnalyzer.analyze(samples, sample_rate)` returns a typed `LUFSAnalysis` with integrated, short-term, and momentary LUFS plus sample rate and channel layout. It applies the BS.1770 K-weighting biquads and supports 44.1, 48, 88.2, and 96 kHz. Momentary uses a 400 ms window, short-term uses 3 seconds, and integrated loudness uses 400 ms blocks with 75% overlap, a -70 LUFS absolute gate, and a -10 LU relative gate. Inputs shorter than a momentary or short-term window use all available frames for that reading. Silence or a measurement with no blocks above the absolute gate returns negative infinity. LRA and multichannel input are not supported.
 
 ### Filters
 
@@ -46,4 +48,4 @@ The public package surface is exported by `packages/dsp/__init__.py`. Current pu
 
 ## Open questions
 
-True-peak oversampling, LUFS standard and gating, multichannel processing, resampling, magnitude normalization, and cross-platform performance remain open work.
+True-peak oversampling, LRA, multichannel processing, resampling, magnitude normalization, and cross-platform performance remain open work.
