@@ -18,6 +18,7 @@ DSP implementation and module relationships are described in [DSP_ARCHITECTURE.m
 - Load supported WAV PCM and floating-point files as float32 samples with source metadata.
 - Compute one-sided mono/stereo real FFTs and inverse transforms with Hann, Hamming, Blackman, or rectangular windows.
 - Analyze frequency bins, magnitude, and phase using the shared FFT engine.
+- Analyze offline or streaming float32/float64 mono/stereo spectra with configurable FFT windows, overlap, dB conversion, phase, peak bins, and exponential averaging.
 - Measure sample peak, provisional true peak, RMS, and linear crest factor.
 - Measure integrated, short-term, and momentary LUFS for mono/stereo at 44.1, 48, 88.2, and 96 kHz.
 - Design and apply Butterworth filters and typed multi-band parametric EQ to mono or stereo, including stateful block-by-block IIR processing.

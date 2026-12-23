@@ -8,6 +8,7 @@ Status: Draft. This document describes the current implementation in `packages/d
 - `audio_loader.py` — WAV decoding through SoundFile and source metadata.
 - `fft.py` — window creation and one-sided real FFT/IFFT through NumPy.
 - `spectrum_analyzer.py` — spectrum result facade over `FFTEngine`.
+- `spectrum.py` — dtype-preserving offline and streaming FFT spectrum analyzer with overlap and averaging.
 - `loudness.py` — aggregate amplitude metrics.
 - `filters.py` — Butterworth filter design/application through `scipy.signal`.
 - `filter_processor.py` — stateful causal SOS IIR processing for mono/stereo offline calls or consecutive blocks.
@@ -48,6 +49,10 @@ CompressorSettings
 LimiterSettings
   -> Limiter(sample_rate, settings)
   -> process(streaming_block) -> ceiling-safe float32 block + LimiterAnalysis
+
+SpectrumSettings
+  -> StreamingSpectrumAnalyzer.analyze(exact_fft_frame)
+  -> process(streaming_block) -> SpectrumFrame values at hop_size intervals
 ```
 
 ## Contracts and relationships
@@ -57,6 +62,8 @@ LimiterSettings
 `AudioLoader` currently returns samples in `(frames, channels)` order, including mono as one column. FFT, analyzer, loudness, and filters accept one-dimensional mono, `(frames, 1)` mono, and `(frames, 2)` stereo, preserving the input shape where they return samples.
 
 `FFTEngine` owns windowing and Fourier transforms. `SpectrumAnalyzer` calls that engine and selects the frequency, magnitude, and phase fields; it does not duplicate FFT implementation. For `n` input frames, the real transform has `n // 2 + 1` bins. Spectral magnitude is currently raw, unnormalized FFT magnitude.
+
+The newer `spectrum.SpectrumAnalyzer` accepts float32 or float64 frames and performs normalized one-sided FFT magnitude, dB conversion, phase and peak-bin reporting. Its streaming mode retains samples across arbitrary blocks, uses `fft_size - hop_size` overlap, and optionally applies exponential averaging to linear magnitude. The package root preserves the earlier `SpectrumAnalyzer` API and exports the new class as `StreamingSpectrumAnalyzer` to avoid changing existing callers.
 
 The FFT engine uses float32 samples, complex64 coefficients, and float32 frequency, magnitude, and phase arrays. Rectangular-window FFT/IFFT restores the source within float32 precision. Other windows return the windowed signal after IFFT because windowing is lossy.
 

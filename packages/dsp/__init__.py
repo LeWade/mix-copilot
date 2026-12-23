@@ -35,6 +35,15 @@ from .limiter import Limiter, LimiterAnalysis, LimiterSettings
 from .loudness import LoudnessAnalyzer
 from .lufs import LUFSAnalysis, LUFSAnalyzer
 from .parametric_eq import EQBand, EQBandType, ParametricEQ
+from .spectrum import (
+    AveragingMode,
+    PeakBins,
+    SpectrumFloatArray,
+    SpectrumFrame,
+    SpectrumSettings,
+    WindowType,
+)
+from .spectrum import SpectrumAnalyzer as StreamingSpectrumAnalyzer
 from .spectrum_analyzer import SpectrumAnalyzer
 from .types import (
     AudioFormat,
@@ -62,6 +71,7 @@ __all__ = [
     "AudioLoader",
     "AudioLoaderError",
     "AudioSamples",
+    "AveragingMode",
     "ChannelLayout",
     "ComplexSpectrum",
     "Compressor",
@@ -98,12 +108,18 @@ __all__ = [
     "MonoSamples",
     "PhaseSpectrum",
     "ParametricEQ",
+    "PeakBins",
     "Spectrum",
     "SpectrumAnalysis",
     "SpectrumAnalyzer",
+    "SpectrumFloatArray",
+    "SpectrumFrame",
+    "SpectrumSettings",
+    "StreamingSpectrumAnalyzer",
     "StereoSamples",
     "UnsupportedFormatError",
     "WindowSamples",
     "WindowFunction",
+    "WindowType",
     "create_window",
 ]

@@ -20,6 +20,10 @@ This specification records the implemented DSP surface and its current limitatio
 
 `SpectrumAnalyzer` delegates transforms to `FFTEngine`. `analyze` returns frequency bins, raw unnormalized magnitude, phase in radians, sample rate, FFT size, window, and channel layout. `analyze_magnitude` and `analyze_phase` return the respective float32 arrays. Stereo channels are analyzed independently.
 
+`dsp.spectrum.SpectrumAnalyzer` provides the DSP-012 offline and streaming analyzer; the package root exports it as `StreamingSpectrumAnalyzer` while retaining the original root `SpectrumAnalyzer` API. `SpectrumSettings` validates a power-of-two `fft_size` from 256 through 65536, `1 <= hop_size <= fft_size`, and a positive integer sample rate. The analyzer accepts float32 or float64 mono/stereo frames. `analyze` processes exactly one FFT frame. `process` accepts arbitrary blocks, preserves incomplete samples between calls, and emits frames every `hop_size` samples; overlap is `fft_size - hop_size`.
+
+`WindowType` selects Hann, Hamming, Blackman, or rectangular coefficients. `SpectrumFrame` contains frequencies, coherent-gain-normalized one-sided linear magnitudes, magnitudes in dB with a -240 dB floor, phase in radians, and one peak-bin index per channel. Output arrays preserve input float precision. `AveragingMode.EXPONENTIAL` applies `average = smoothing_factor * current + (1 - smoothing_factor) * previous` to linear magnitude before dB conversion; `NONE` returns each frame's magnitude directly. `reset()` clears pending overlap, channel/dtype lock, and average state.
+
 ### Loudness
 
 `LoudnessAnalyzer` returns aggregate peak, true peak, RMS, linear crest factor, and channel layout. Metrics aggregate all samples across all input channels. Silence returns zero crest factor. True Peak currently equals sample peak; oversampling has not been implemented.

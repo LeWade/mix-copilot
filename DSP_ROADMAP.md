@@ -15,6 +15,7 @@ Status: Draft. Completed work below describes the current implementation; planne
 - [x] DSP-009 Parametric EQ Engine — typed multi-band bell, shelf, pass, notch, and all-pass EQ composed from filter design and processing.
 - [x] DSP-010 Compressor — stateful float32 mono/stereo dynamics with linked/dual-mono detection, knee, lookahead, mix, makeup, and bypass.
 - [x] DSP-011 Limiter — stateful sample-peak brickwall limiting with ceiling protection, lookahead, and linked/dual-mono modes.
+- [x] DSP-012 Spectrum Analyzer — dtype-preserving offline and overlapping streaming FFT analysis with optional exponential magnitude averaging.
 
 ## Proposed next work
 
