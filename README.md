@@ -29,6 +29,10 @@ make check
 
 The Makefile also provides `make install`, `make lint`, `make typecheck`, `make test`, and `make format`. `make check` runs lint and format verification, mypy, and pytest with coverage.
 
+## Development Workflow
+
+For the required task lifecycle—including updating `main`, creating a feature branch, syncing dependencies, running checks, committing, pushing, and opening a Pull Request—see [.ai/DEVELOPMENT_WORKFLOW.md](.ai/DEVELOPMENT_WORKFLOW.md). Use [.ai/TASK_REPORT_TEMPLATE.md](.ai/TASK_REPORT_TEMPLATE.md) for final task reports.
+
 ## Run the backend locally
 
 ```sh

@@ -14,11 +14,16 @@ Mix Copilot is a desktop application with a Python API backend. Read `README.md`
 
 ## Repository workflow
 
+- Follow the complete task lifecycle in `.ai/DEVELOPMENT_WORKFLOW.md` for every task.
+- Before each task, update `main` from `origin` and create a new feature branch. If `main` is missing or remote access prevents an update, state that fact; do not claim success. Continue from the latest local base only when the task authorizes it and it is safe.
+- Run `uv sync --all-groups` before implementation to synchronize declared project and development dependencies.
 - Work on the branch requested for the task; never merge unless explicitly instructed.
 - Inspect `git status` before editing and before committing. Keep unrelated user changes intact.
 - Update documentation when changing an established interface, tool, or workflow.
-- Run the relevant checks from `README.md` when tools are available. Report unavailable checks and their cause clearly.
+- Run Ruff, mypy, and pytest for every task, using `make check` as the standard gate. Fix failures and rerun checks. Do not consider a task complete until required checks pass; if the environment prevents them from running, report the task as blocked or unverified.
+- Push and create a Pull Request when the task requests it. If push or PR creation is impossible due to network, authentication, tooling, or permission restrictions, explicitly report the failed action and cause; never claim it succeeded.
 - Keep commits focused and use an imperative summary.
+- Use `.ai/TASK_REPORT_TEMPLATE.md` for every final task report.
 
 ## Backend conventions
 

@@ -1,5 +1,7 @@
 # Engineering Workflow
 
+Follow `.ai/DEVELOPMENT_WORKFLOW.md` for the required end-to-end lifecycle and `.ai/TASK_REPORT_TEMPLATE.md` for final reports.
+
 ## Start
 
 1. Read the task, acceptance criteria, and applicable repository instructions.
@@ -12,10 +14,7 @@
 From the repository root, run:
 
 ```sh
-uv run ruff check .
-uv run ruff format --check .
-uv run mypy -p mix_copilot_backend -p dsp
-uv run pytest
+make check
 ```
 
 For desktop changes, also run `npm install` and `npm run build` in `apps/desktop`. For container changes, validate with `docker compose config` when Docker is available. If a tool is unavailable, state that instead of implying a check passed.
