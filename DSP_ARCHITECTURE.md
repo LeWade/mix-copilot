@@ -10,6 +10,7 @@ Status: Draft. This document describes the current implementation in `packages/d
 - `spectrum_analyzer.py` — spectrum result facade over `FFTEngine`.
 - `spectrum.py` — dtype-preserving offline and streaming FFT spectrum analyzer with overlap and averaging.
 - `true_peak.py` — sample and oversampled true-peak metering with polyphase FIR state across blocks.
+- `loudness_normalizer.py` — LUFS target gain staging with true-peak ceiling checks, optional limiting, and dtype-preserving offline/block APIs.
 - `loudness.py` — aggregate amplitude metrics.
 - `filters.py` — Butterworth filter design/application through `scipy.signal`.
 - `filter_processor.py` — stateful causal SOS IIR processing for mono/stereo offline calls or consecutive blocks.
@@ -58,6 +59,10 @@ SpectrumSettings
 TruePeakSettings
   -> TruePeakMeter.process(offline signal) or process_block(streaming signal)
   -> BS.1770 polyphase FIR interpolation -> cumulative sample/true-peak analysis
+
+LoudnessNormalizerSettings
+  -> LoudnessNormalizer.normalize(offline signal) or process_block
+  -> LUFSAnalyzer -> bounded gain -> TruePeakMeter -> optional Limiter -> result
 ```
 
 ## Contracts and relationships
@@ -78,6 +83,8 @@ The FFT engine uses float32 samples, complex64 coefficients, and float32 frequen
 
 `TruePeakMeter` reports sample peak and BS.1770 Annex 2 polyphase FIR oversampled peak for mono/stereo at 44.1, 48, 88.2, and 96 kHz. The default 4x path uses the Annex 2 order-48, four-phase coefficients; optional 8x uses a windowed-sinc polyphase interpolator. `process_block` maintains FIR history and cumulative readings, while `process` resets and drains the FIR tail for an offline signal. Both float32 and float64 inputs are accepted; scalar readings retain full Python float precision. The limiter does not yet consume these readings.
 
+`LoudnessNormalizer` measures each complete offline signal or streaming block with `LUFSAnalyzer`, computes gain toward a configured integrated-LUFS target, and checks the requested gain against input true peak using `TruePeakMeter`. Gain is bounded by the configured minimum and maximum. If `use_limiter` is enabled and requested gain would exceed the true-peak ceiling, it invokes `Limiter` and verifies the result with another true-peak measurement; otherwise gain is reduced to stay under the ceiling. `normalize` resets and processes the complete signal. `process_block` retains meter and limiter state between calls, but measures each input block independently. Both APIs preserve mono/stereo channel layout and float32/float64 output dtype. Silence receives unity gain.
+
 `FilterDesigner` validates `FilterSpec`, designs Butterworth SOS coefficients with `scipy.signal.butter` or parametric biquad SOS coefficients for EQ responses, then applies `scipy.signal.sosfiltfilt` along axis 0 so stereo channels are filtered independently. Output dtype and shape match the input. Very short inputs may fail the zero-phase padding requirement with `FilterApplicationError`.
 
 `FilterProcessor` accepts the same SOS coefficients from `FilterDesigner.design` and applies causal `scipy.signal.sosfilt`. It retains delay state between calls, so processing consecutive blocks matches one call over the concatenated signal. Mono/stereo channels have independent state. Input channel count cannot change until `reset`; `process_offline` resets before processing a complete signal. The processor validates finite coefficients and rejects sections with poles on or outside the unit circle.
@@ -92,5 +99,5 @@ The FFT engine uses float32 samples, complex64 coefficients, and float32 frequen
 
 - Processing modules support mono and stereo; multichannel processing is not implemented.
 - Only WAV file loading is supported. Resampling and channel conversion are not provided.
-- Loudness Range (LRA) is not implemented.
+- Loudness Range (LRA) is not implemented. Streaming normalization is per block; it does not calculate a cumulative programme-integrated LUFS value.
 - Magnitude normalization and window-compensated spectral amplitudes are not provided.

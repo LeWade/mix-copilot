@@ -33,6 +33,11 @@ from .filters import (
 )
 from .limiter import Limiter, LimiterAnalysis, LimiterSettings
 from .loudness import LoudnessAnalyzer
+from .loudness_normalizer import (
+    LoudnessNormalizationResult,
+    LoudnessNormalizer,
+    LoudnessNormalizerSettings,
+)
 from .lufs import LUFSAnalysis, LUFSAnalyzer
 from .parametric_eq import EQBand, EQBandType, ParametricEQ
 from .spectrum import (
@@ -96,6 +101,9 @@ __all__ = [
     "FrequencyBins",
     "LoudnessAnalysis",
     "LoudnessAnalyzer",
+    "LoudnessNormalizationResult",
+    "LoudnessNormalizer",
+    "LoudnessNormalizerSettings",
     "LUFSAnalysis",
     "LUFSAnalyzer",
     "Limiter",
