@@ -31,6 +31,7 @@ from .filters import (
     FilterType,
     InvalidFilterSpecError,
 )
+from .limiter import Limiter, LimiterAnalysis, LimiterSettings
 from .loudness import LoudnessAnalyzer
 from .lufs import LUFSAnalysis, LUFSAnalyzer
 from .parametric_eq import EQBand, EQBandType, ParametricEQ
@@ -86,6 +87,9 @@ __all__ = [
     "LoudnessAnalyzer",
     "LUFSAnalysis",
     "LUFSAnalyzer",
+    "Limiter",
+    "LimiterAnalysis",
+    "LimiterSettings",
     "KneeType",
     "InvalidFilterSpecError",
     "InvalidFilterCoefficientsError",

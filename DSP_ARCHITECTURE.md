@@ -13,6 +13,7 @@ Status: Draft. This document describes the current implementation in `packages/d
 - `filter_processor.py` — stateful causal SOS IIR processing for mono/stereo offline calls or consecutive blocks.
 - `parametric_eq.py` — typed EQ-band configuration composed from `FilterDesigner` and `FilterProcessor`.
 - `compressor.py` — stateful mono/stereo dynamics processing with linked or dual-mono detectors and optional lookahead.
+- `limiter.py` — stateful sample-peak ceiling protection with lookahead and stereo linking.
 - `__init__.py` — supported package-level public exports.
 
 ## Data flow
@@ -43,6 +44,10 @@ EQBand definitions
 CompressorSettings
   -> Compressor(sample_rate, settings)
   -> process(streaming_block) -> float32 block + CompressorAnalysis
+
+LimiterSettings
+  -> Limiter(sample_rate, settings)
+  -> process(streaming_block) -> ceiling-safe float32 block + LimiterAnalysis
 ```
 
 ## Contracts and relationships
@@ -66,6 +71,8 @@ The FFT engine uses float32 samples, complex64 coefficients, and float32 frequen
 `ParametricEQ` maps bell, shelf, pass, notch, and all-pass `EQBand` models to `FilterSpec`, designs each enabled band's SOS coefficients through `FilterDesigner`, and cascades `FilterProcessor` instances. Each band has independent retained state; disabled bands are omitted, and an empty configuration returns a float32 copy of the input. EQ processing preserves input shape and supports mono/stereo.
 
 `Compressor` maintains attack/release detector envelopes and an optional preallocated lookahead delay ring between blocks. It supports peak or RMS detection, soft or hard knee, stereo-linked or dual-mono gain, makeup gain, dry/wet blend, and bypass. Processing uses scalar per-frame work and one output allocation per block; it does not clamp samples, so float headroom is preserved. `CompressorAnalysis` reports block input/output peak and RMS plus maximum and mean gain reduction.
+
+`Limiter` uses a stateful sample-peak detector, optional attack, release smoothing, and a preallocated lookahead ring. A final gain-based ceiling guard guarantees sample peaks stay at or below `ceiling_dbfs` in linked stereo and dual-mono modes; it does not hard-clip. Bypass disables envelope limiting while retaining the ceiling guard. ISP-safe oversampled detection is not active; the peak detector remains an isolated stage for a future oversampled implementation. Like the compressor, the limiter allocates one output block per call and no temporary arrays in its frame loop.
 
 ## Current limitations
 

@@ -14,6 +14,7 @@ Status: Draft. Completed work below describes the current implementation; planne
 - [x] DSP-008 IIR Processing Engine — stateful causal SOS filtering for offline and streaming mono/stereo blocks.
 - [x] DSP-009 Parametric EQ Engine — typed multi-band bell, shelf, pass, notch, and all-pass EQ composed from filter design and processing.
 - [x] DSP-010 Compressor — stateful float32 mono/stereo dynamics with linked/dual-mono detection, knee, lookahead, mix, makeup, and bypass.
+- [x] DSP-011 Limiter — stateful sample-peak brickwall limiting with ceiling protection, lookahead, and linked/dual-mono modes.
 
 ## Proposed next work
 
@@ -31,3 +32,4 @@ Status: Draft. Completed work below describes the current implementation; planne
 - Non-rectangular FFT windows are lossy; IFFT returns the windowed signal.
 - Loudness metrics aggregate all samples across channels. True Peak is not oversampled.
 - Loudness Range, resampling, and processing layouts beyond mono and stereo are not implemented.
+- Limiter ceiling protection is sample-peak only; oversampled inter-sample peak protection is not implemented.

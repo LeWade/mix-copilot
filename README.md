@@ -22,6 +22,7 @@ DSP implementation and module relationships are described in [DSP_ARCHITECTURE.m
 - Measure integrated, short-term, and momentary LUFS for mono/stereo at 44.1, 48, 88.2, and 96 kHz.
 - Design and apply Butterworth filters and typed multi-band parametric EQ to mono or stereo, including stateful block-by-block IIR processing.
 - Compress mono/stereo audio with configurable peak/RMS detection, knee, linked or dual-mono channels, lookahead, makeup gain, dry/wet mix, and bypass.
+- Limit mono/stereo sample peaks with configurable ceiling, threshold, linked or dual-mono operation, lookahead, bypass, and gain-reduction metering.
 
 The current DSP implementation does not provide oversampled true peak, Loudness Range, resampling, or multichannel processing. See [docs/DSP_SPEC.md](docs/DSP_SPEC.md) for implemented contracts and limitations.
 
