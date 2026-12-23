@@ -10,6 +10,7 @@ from .audio_loader import (
     UnsupportedFormatError,
 )
 from .fft import FFTEngine, create_window
+from .loudness import LoudnessAnalyzer
 from .spectrum_analyzer import SpectrumAnalyzer
 from .types import (
     AudioFormat,
@@ -18,6 +19,7 @@ from .types import (
     ChannelLayout,
     ComplexSpectrum,
     FrequencyBins,
+    LoudnessAnalysis,
     MagnitudeSpectrum,
     MonoSamples,
     PhaseSpectrum,
@@ -41,13 +43,13 @@ __all__ = [
     "FileNotFoundAudioError",
     "FFTEngine",
     "FrequencyBins",
+    "LoudnessAnalysis",
+    "LoudnessAnalyzer",
     "MagnitudeSpectrum",
     "Metadata",
     "MonoSamples",
     "PhaseSpectrum",
     "Spectrum",
-    "SpectrumAnalysis",
-    "SpectrumAnalyzer",
     "SpectrumAnalysis",
     "SpectrumAnalyzer",
     "StereoSamples",

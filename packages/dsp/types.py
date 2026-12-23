@@ -13,8 +13,8 @@ Array aliases:
 * ``Spectrum`` groups one-sided FFT coefficients and their typed metadata.
 * ``SpectrumAnalysis`` groups the frequency axis, magnitude, phase, and layout
   metadata presented by the spectrum analyzer.
-* ``SpectrumAnalysis`` groups the frequency axis, magnitude, phase, and layout
-  metadata presented by the spectrum analyzer.
+* ``LoudnessAnalysis`` groups scalar sample-peak, true-peak, RMS, and crest
+  factor readings for a mono or stereo signal.
 
 All aliases are NumPy ``NDArray`` types. Audio, frequency, magnitude, phase,
 and window arrays use ``numpy.float32``; complex FFT coefficients use
@@ -119,6 +119,23 @@ class SpectrumAnalysis:
     window: WindowFunction
 
 
+@dataclass(frozen=True, slots=True)
+class LoudnessAnalysis:
+    """Aggregate amplitude metrics calculated over every input channel.
+
+    ``peak`` and ``true_peak`` are absolute sample amplitudes in the input's
+    numeric scale. Until oversampling is implemented, ``true_peak`` equals
+    ``peak``. ``rms`` uses all samples and channels; ``crest_factor`` is the
+    linear ratio ``peak / rms`` or zero for silence.
+    """
+
+    peak: float
+    true_peak: float
+    rms: float
+    crest_factor: float
+    channel_layout: ChannelLayout
+
+
 __all__ = [
     "AudioFormat",
     "AudioSignal",
@@ -126,6 +143,7 @@ __all__ = [
     "ChannelLayout",
     "ComplexSpectrum",
     "FrequencyBins",
+    "LoudnessAnalysis",
     "MagnitudeSpectrum",
     "MonoSamples",
     "PhaseSpectrum",
