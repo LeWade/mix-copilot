@@ -11,6 +11,7 @@ Status: Draft. This document describes the current implementation in `packages/d
 - `loudness.py` — aggregate amplitude metrics.
 - `filters.py` — Butterworth filter design/application through `scipy.signal`.
 - `filter_processor.py` — stateful causal SOS IIR processing for mono/stereo offline calls or consecutive blocks.
+- `parametric_eq.py` — typed EQ-band configuration composed from `FilterDesigner` and `FilterProcessor`.
 - `__init__.py` — supported package-level public exports.
 
 ## Data flow
@@ -33,6 +34,10 @@ FilterSpec
 SciPy SOS coefficients
   -> FilterProcessor
   -> process_offline(samples) or process(consecutive_block) -> same-shape float32 samples
+
+EQBand definitions
+  -> ParametricEQ builds FilterSpec per enabled band
+  -> FilterDesigner.design -> FilterProcessor cascade -> same-shape float32 samples
 ```
 
 ## Contracts and relationships
@@ -49,9 +54,11 @@ The FFT engine uses float32 samples, complex64 coefficients, and float32 frequen
 
 `LUFSAnalyzer` applies the BS.1770 K-weighting stages per channel, then calculates 400 ms momentary loudness, 3 s short-term loudness, and integrated loudness using 400 ms blocks with 75% overlap plus absolute and relative gates. It supports mono/stereo at 44.1, 48, 88.2, and 96 kHz. Short input uses its full available duration for momentary/short-term output; gated silence is negative infinity. LRA and multichannel weighting are not implemented.
 
-`FilterDesigner` validates `FilterSpec`, designs Butterworth SOS coefficients with `scipy.signal.butter`, then applies `scipy.signal.sosfiltfilt` along axis 0 so stereo channels are filtered independently. Output dtype and shape match the input. Very short inputs may fail the zero-phase padding requirement with `FilterApplicationError`.
+`FilterDesigner` validates `FilterSpec`, designs Butterworth SOS coefficients with `scipy.signal.butter` or parametric biquad SOS coefficients for EQ responses, then applies `scipy.signal.sosfiltfilt` along axis 0 so stereo channels are filtered independently. Output dtype and shape match the input. Very short inputs may fail the zero-phase padding requirement with `FilterApplicationError`.
 
 `FilterProcessor` accepts the same SOS coefficients from `FilterDesigner.design` and applies causal `scipy.signal.sosfilt`. It retains delay state between calls, so processing consecutive blocks matches one call over the concatenated signal. Mono/stereo channels have independent state. Input channel count cannot change until `reset`; `process_offline` resets before processing a complete signal. The processor validates finite coefficients and rejects sections with poles on or outside the unit circle.
+
+`ParametricEQ` maps bell, shelf, pass, notch, and all-pass `EQBand` models to `FilterSpec`, designs each enabled band's SOS coefficients through `FilterDesigner`, and cascades `FilterProcessor` instances. Each band has independent retained state; disabled bands are omitted, and an empty configuration returns a float32 copy of the input. EQ processing preserves input shape and supports mono/stereo.
 
 ## Current limitations
 

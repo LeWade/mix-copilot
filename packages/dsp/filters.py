@@ -1,7 +1,8 @@
-"""Butterworth filters for mono and stereo float32 audio using SciPy signal."""
+"""Butterworth filters and parametric biquad design using SciPy signal."""
 
 from dataclasses import dataclass
 from enum import Enum
+from typing import Protocol, cast
 
 import numpy as np
 
@@ -11,11 +12,37 @@ from .types import AudioSignal, ChannelLayout, FilterCoefficients
 
 
 class FilterType(Enum):
-    """Supported Butterworth response types."""
+    """Supported Butterworth and parametric biquad response types."""
 
     LOW_PASS = "lowpass"
     HIGH_PASS = "highpass"
     BAND_PASS = "bandpass"
+    EQ_LOW_PASS = "eq_lowpass"
+    EQ_HIGH_PASS = "eq_highpass"
+    BELL = "bell"
+    LOW_SHELF = "lowshelf"
+    HIGH_SHELF = "highshelf"
+    NOTCH = "notch"
+    ALL_PASS = "allpass"
+
+
+_PARAMETRIC_TYPES = frozenset(
+    {
+        FilterType.EQ_LOW_PASS,
+        FilterType.EQ_HIGH_PASS,
+        FilterType.BELL,
+        FilterType.LOW_SHELF,
+        FilterType.HIGH_SHELF,
+        FilterType.NOTCH,
+        FilterType.ALL_PASS,
+    }
+)
+
+
+class _ScipyTF2SOS(Protocol):
+    """Typed view of SciPy's TF-to-SOS conversion missing from its stubs."""
+
+    def tf2sos(self, numerator: np.ndarray, denominator: np.ndarray) -> np.ndarray: ...
 
 
 class FilterError(Exception):
@@ -35,14 +62,18 @@ class FilterSpec:
     """Butterworth filter configuration.
 
     ``cutoff_hz`` is a scalar for low-pass and high-pass filters, and a
-    ``(low_hz, high_hz)`` tuple for band-pass filters. The cutoff frequencies
-    must lie strictly inside the Nyquist interval for ``sample_rate``.
+    ``(low_hz, high_hz)`` tuple for band-pass filters. Parametric biquad types
+    use a scalar ``cutoff_hz`` as their centre/cutoff frequency with ``q`` and
+    ``gain_db`` controlling their response. Frequencies must be inside the
+    Nyquist interval for ``sample_rate``.
     """
 
     filter_type: FilterType
     sample_rate: int
     cutoff_hz: float | tuple[float, float]
     order: int = 4
+    gain_db: float = 0.0
+    q: float = 0.7071067811865476
 
     def __post_init__(self) -> None:
         """Reject invalid parameters before the filter is designed."""
@@ -52,8 +83,23 @@ class FilterSpec:
             raise InvalidFilterSpecError("sample_rate must be positive")
         if self.order <= 0:
             raise InvalidFilterSpecError("order must be a positive integer")
+        if not np.isfinite(self.gain_db):
+            raise InvalidFilterSpecError("gain_db must be finite")
 
         nyquist = self.sample_rate / 2
+        if self.filter_type in _PARAMETRIC_TYPES:
+            if isinstance(self.cutoff_hz, tuple):
+                raise InvalidFilterSpecError(
+                    "parametric biquad cutoff_hz must be a single frequency"
+                )
+            if not np.isfinite(self.cutoff_hz) or not 0 < self.cutoff_hz < nyquist:
+                raise InvalidFilterSpecError(
+                    "parametric frequency must be strictly between zero and Nyquist"
+                )
+            if not np.isfinite(self.q) or self.q <= 0:
+                raise InvalidFilterSpecError("q must be finite and positive")
+            return
+
         if self.filter_type is FilterType.BAND_PASS:
             if not isinstance(self.cutoff_hz, tuple) or len(self.cutoff_hz) != 2:
                 raise InvalidFilterSpecError(
@@ -76,26 +122,30 @@ class FilterSpec:
 
 
 class FilterDesigner:
-    """Design and apply Butterworth low-pass, high-pass, and band-pass filters.
+    """Design Butterworth filters and parametric biquad equalizer bands.
 
-    Filters are represented as second-order sections for numerical stability.
-    Application uses zero-phase forward-backward filtering along the frames
-    axis, independently for each channel.
+    Coefficients are represented as second-order sections for numerical
+    stability. ``apply`` uses zero-phase forward-backward filtering along the
+    frames axis, independently for each channel. Use ``FilterProcessor`` for
+    causal filtering with persistent state.
     """
 
     def design(self, spec: FilterSpec) -> FilterCoefficients:
-        """Design a Butterworth filter and return second-order sections.
+        """Design a Butterworth filter or parametric biquad as SOS sections.
 
         Args:
             spec: Validated filter kind, rate, cutoff, and order.
 
         Returns:
             Float64 second-order-section coefficients suitable for SciPy's
-            ``sosfiltfilt``.
+            filtering routines and ``FilterProcessor``.
 
         Raises:
             InvalidFilterSpecError: SciPy rejects the supplied filter spec.
         """
+        if spec.filter_type in _PARAMETRIC_TYPES:
+            return self._design_parametric(spec)
+
         nyquist = spec.sample_rate / 2
         if isinstance(spec.cutoff_hz, tuple):
             low_hz, high_hz = spec.cutoff_hz
@@ -116,6 +166,95 @@ class FilterDesigner:
         except (TypeError, ValueError) as exc:
             raise InvalidFilterSpecError("Unable to design Butterworth filter") from exc
         return np.asarray(sections, dtype=np.float64)
+
+    @staticmethod
+    def _design_parametric(spec: FilterSpec) -> FilterCoefficients:
+        """Design a parametric EQ biquad with the RBJ cookbook equations."""
+        if isinstance(spec.cutoff_hz, tuple):
+            raise InvalidFilterSpecError(
+                "parametric biquad cutoff_hz must be a single frequency"
+            )
+        frequency = float(spec.cutoff_hz)
+        omega = 2.0 * np.pi * frequency / spec.sample_rate
+        cosine = float(np.cos(omega))
+        sine = float(np.sin(omega))
+        alpha = sine / (2.0 * spec.q)
+        amplitude = 10.0 ** (spec.gain_db / 40.0)
+        denominator = np.array([1.0 + alpha, -2.0 * cosine, 1.0 - alpha])
+
+        if spec.filter_type is FilterType.EQ_LOW_PASS:
+            numerator = np.array(
+                [(1.0 - cosine) / 2.0, 1.0 - cosine, (1.0 - cosine) / 2.0]
+            )
+        elif spec.filter_type is FilterType.EQ_HIGH_PASS:
+            numerator = np.array(
+                [(1.0 + cosine) / 2.0, -(1.0 + cosine), (1.0 + cosine) / 2.0]
+            )
+        elif spec.filter_type is FilterType.BELL:
+            numerator = np.array(
+                [
+                    1.0 + alpha * amplitude,
+                    -2.0 * cosine,
+                    1.0 - alpha * amplitude,
+                ]
+            )
+            denominator = np.array(
+                [1.0 + alpha / amplitude, -2.0 * cosine, 1.0 - alpha / amplitude]
+            )
+        elif spec.filter_type in {FilterType.LOW_SHELF, FilterType.HIGH_SHELF}:
+            beta = 2.0 * np.sqrt(amplitude) * alpha
+            if spec.filter_type is FilterType.LOW_SHELF:
+                numerator = np.array(
+                    [
+                        amplitude
+                        * ((amplitude + 1.0) - (amplitude - 1.0) * cosine + beta),
+                        2.0
+                        * amplitude
+                        * ((amplitude - 1.0) - (amplitude + 1.0) * cosine),
+                        amplitude
+                        * ((amplitude + 1.0) - (amplitude - 1.0) * cosine - beta),
+                    ]
+                )
+                denominator = np.array(
+                    [
+                        (amplitude + 1.0) + (amplitude - 1.0) * cosine + beta,
+                        -2.0 * ((amplitude - 1.0) + (amplitude + 1.0) * cosine),
+                        (amplitude + 1.0) + (amplitude - 1.0) * cosine - beta,
+                    ]
+                )
+            else:
+                numerator = np.array(
+                    [
+                        amplitude
+                        * ((amplitude + 1.0) + (amplitude - 1.0) * cosine + beta),
+                        -2.0
+                        * amplitude
+                        * ((amplitude - 1.0) + (amplitude + 1.0) * cosine),
+                        amplitude
+                        * ((amplitude + 1.0) + (amplitude - 1.0) * cosine - beta),
+                    ]
+                )
+                denominator = np.array(
+                    [
+                        (amplitude + 1.0) - (amplitude - 1.0) * cosine + beta,
+                        2.0 * ((amplitude - 1.0) - (amplitude + 1.0) * cosine),
+                        (amplitude + 1.0) - (amplitude - 1.0) * cosine - beta,
+                    ]
+                )
+        elif spec.filter_type is FilterType.NOTCH:
+            numerator = np.array([1.0, -2.0 * cosine, 1.0])
+        else:
+            numerator = np.array([1.0 - alpha, -2.0 * cosine, 1.0 + alpha])
+
+        try:
+            converter = cast(_ScipyTF2SOS, signal)
+            return np.asarray(
+                converter.tf2sos(numerator, denominator), dtype=np.float64
+            )
+        except (TypeError, ValueError) as exc:
+            raise InvalidFilterSpecError(
+                "Unable to design parametric EQ filter"
+            ) from exc
 
     def apply(self, samples: AudioSignal, spec: FilterSpec) -> AudioSignal:
         """Filter mono or stereo samples while preserving their original shape.

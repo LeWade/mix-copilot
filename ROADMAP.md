@@ -20,7 +20,7 @@ Specify and validate rule-based and AI-assisted recommendations before implement
 
 ## DSP foundation — initial scope complete
 
-DSP-001 through DSP-008 provide core audio types, WAV loading, FFT/IFFT, spectrum analysis, amplitude and LUFS measurements, Butterworth filters, and stateful IIR processing. See [DSP_ROADMAP.md](DSP_ROADMAP.md) for current limits and proposed next work.
+DSP-001 through DSP-009 provide core audio types, WAV loading, FFT/IFFT, spectrum analysis, amplitude and LUFS measurements, filters, stateful IIR processing, and parametric EQ. See [DSP_ROADMAP.md](DSP_ROADMAP.md) for current limits and proposed next work.
 
 ## Release readiness — planned
 

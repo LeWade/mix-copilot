@@ -26,6 +26,7 @@ from .filters import (
 )
 from .loudness import LoudnessAnalyzer
 from .lufs import LUFSAnalysis, LUFSAnalyzer
+from .parametric_eq import EQBand, EQBandType, ParametricEQ
 from .spectrum_analyzer import SpectrumAnalyzer
 from .types import (
     AudioFormat,
@@ -56,6 +57,8 @@ __all__ = [
     "ChannelLayout",
     "ComplexSpectrum",
     "EmptyAudioError",
+    "EQBand",
+    "EQBandType",
     "FileNotFoundAudioError",
     "FFTEngine",
     "FilterApplicationError",
@@ -78,6 +81,7 @@ __all__ = [
     "Metadata",
     "MonoSamples",
     "PhaseSpectrum",
+    "ParametricEQ",
     "Spectrum",
     "SpectrumAnalysis",
     "SpectrumAnalyzer",
