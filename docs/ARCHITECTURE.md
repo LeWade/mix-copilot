@@ -4,7 +4,7 @@ Status: Draft
 
 ## Purpose and scope
 
-Describe the system boundaries and deployment shape. Current repository behavior is limited to the API identity endpoint and a static desktop shell.
+Describe the system boundaries and deployment shape. Current repository behavior includes the API identity endpoint, a static desktop shell, and a WAV loader that decodes supported files to float32 samples. Analysis and processing algorithms are not implemented.
 
 ## Context and actors
 

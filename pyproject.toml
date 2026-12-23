@@ -13,6 +13,7 @@ authors = [{ name = "Mix Copilot contributors" }]
 dependencies = [
     "fastapi>=0.115,<1.0",
     "numpy>=2.2,<3.0",
+    "soundfile>=0.14,<1.0",
     "uvicorn[standard]>=0.34,<1.0",
 ]
 
@@ -36,7 +37,7 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.mypy]
 python_version = "3.13"
 strict = true
-mypy_path = "apps/backend/src"
+mypy_path = "apps/backend/src:packages"
 packages = ["mix_copilot_backend", "dsp"]
 warn_unreachable = true
 

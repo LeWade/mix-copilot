@@ -6,7 +6,7 @@ Mix Copilot is a desktop application with a Python API backend. This repository 
 
 - `apps/backend/` — FastAPI service and API tests.
 - `apps/desktop/` — Tauri 2 shell with React and TypeScript.
-- `packages/dsp/` — the importable `dsp` package with NumPy-backed audio sample and spectrum type aliases and DSP enums.
+- `packages/dsp/` — the importable `dsp` package with WAV loading, NumPy-backed audio sample and spectrum type aliases, and DSP enums.
 - Other `packages/` directories — reserved package boundaries for AI, core, rules, schemas, and shared code.
 - `docs/` — product and architecture specifications.
 - `.ai/` — repository guidance for coding agents.
@@ -57,7 +57,7 @@ The API is exposed on port `8000`.
 ```sh
 uv run ruff check .
 uv run ruff format --check .
-uv run mypy apps/backend/src
+uv run mypy -p mix_copilot_backend -p dsp
 uv run pytest
 uv run pre-commit run --all-files
 ```

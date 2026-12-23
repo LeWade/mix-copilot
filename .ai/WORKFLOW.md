@@ -14,7 +14,7 @@ From the repository root, run:
 ```sh
 uv run ruff check .
 uv run ruff format --check .
-uv run mypy apps/backend/src
+uv run mypy -p mix_copilot_backend -p dsp
 uv run pytest
 ```
 

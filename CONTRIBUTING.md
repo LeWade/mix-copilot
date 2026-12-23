@@ -6,4 +6,4 @@ Install Python 3.13, uv, Node.js 20 or newer with npm, and the Rust toolchain an
 
 ## Before submitting changes
 
-Run the Ruff lint and format checks, mypy, and pytest commands listed in the README. Keep changes focused, use explicit types, and avoid introducing DSP behavior until its specification is ready.
+Run the Ruff lint and format checks, mypy, and pytest commands listed in the README. Keep changes focused, use explicit types, and avoid introducing audio analysis or processing behavior until its specification is ready.

@@ -4,7 +4,7 @@ Status: Draft
 
 ## Purpose and scope
 
-Define the future audio analysis and processing boundary. No DSP functionality is currently implemented.
+Define the future audio analysis and processing boundary. The current DSP package provides audio types and WAV file loading only; it does not analyze or process audio.
 
 ## Supported inputs and outputs
 
