@@ -10,6 +10,14 @@ from .audio_loader import (
     UnsupportedFormatError,
 )
 from .fft import FFTEngine, create_window
+from .filters import (
+    FilterApplicationError,
+    FilterDesigner,
+    FilterError,
+    FilterSpec,
+    FilterType,
+    InvalidFilterSpecError,
+)
 from .loudness import LoudnessAnalyzer
 from .spectrum_analyzer import SpectrumAnalyzer
 from .types import (
@@ -18,6 +26,7 @@ from .types import (
     AudioSignal,
     ChannelLayout,
     ComplexSpectrum,
+    FilterCoefficients,
     FrequencyBins,
     LoudnessAnalysis,
     MagnitudeSpectrum,
@@ -42,9 +51,16 @@ __all__ = [
     "EmptyAudioError",
     "FileNotFoundAudioError",
     "FFTEngine",
+    "FilterApplicationError",
+    "FilterCoefficients",
+    "FilterDesigner",
+    "FilterError",
+    "FilterSpec",
+    "FilterType",
     "FrequencyBins",
     "LoudnessAnalysis",
     "LoudnessAnalyzer",
+    "InvalidFilterSpecError",
     "MagnitudeSpectrum",
     "Metadata",
     "MonoSamples",

@@ -38,6 +38,7 @@ PhaseSpectrum = NDArray[np.float32]
 WindowSamples = NDArray[np.float32]
 ComplexSpectrum = NDArray[np.complex64]
 AudioSignal = AudioSamples
+FilterCoefficients = NDArray[np.float64]
 
 
 class AudioFormat(str, Enum):  # noqa: UP042 -- preserve public enum string behavior
@@ -143,6 +144,7 @@ __all__ = [
     "ChannelLayout",
     "ComplexSpectrum",
     "FrequencyBins",
+    "FilterCoefficients",
     "LoudnessAnalysis",
     "MagnitudeSpectrum",
     "MonoSamples",
