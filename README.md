@@ -1,6 +1,6 @@
 # Mix Copilot
 
-Mix Copilot is a desktop application with a Python API backend. This repository currently provides the application shells and development foundation. Audio processing, DSP, rule-engine behavior, and LLM integration are not implemented. Product and subsystem documents in `docs/` are Draft.
+Mix Copilot is a desktop application with a Python API backend. This repository currently provides the application shells and development foundation. Audio analysis and processing, rule-engine behavior, and LLM integration are not implemented. Product and subsystem documents in `docs/` are Draft.
 
 ## Repository layout
 
@@ -13,11 +13,21 @@ Mix Copilot is a desktop application with a Python API backend. This repository 
 
 ## Prerequisites
 
-- Python 3.13
-- [uv](https://docs.astral.sh/uv/)
+- [uv](https://docs.astral.sh/uv/) (it selects Python 3.13 from `.python-version`)
 - Node.js 20 or newer with npm (CI uses Node.js 22)
 - Rust stable and the platform prerequisites required by [Tauri](https://tauri.app/start/prerequisites/)
 - Docker and the Docker Compose plugin, only for the containerized backend
+
+## Local development
+
+Install uv using the [official installation instructions](https://docs.astral.sh/uv/getting-started/installation/). Then, from the repository root, install all project and development dependencies and run the complete backend check suite:
+
+```sh
+uv sync --all-groups
+make check
+```
+
+The Makefile also provides `make install`, `make lint`, `make typecheck`, `make test`, and `make format`. `make check` runs lint and format verification, mypy, and pytest with coverage.
 
 ## Run the backend locally
 
@@ -52,17 +62,7 @@ docker compose up --build
 
 The API is exposed on port `8000`.
 
-## Development checks
-
-```sh
-uv run ruff check .
-uv run ruff format --check .
-uv run mypy -p mix_copilot_backend -p dsp
-uv run pytest
-uv run pre-commit run --all-files
-```
-
-For frontend type-checking and production bundling, run `npm install` and `npm run build` in `apps/desktop`.
+For frontend type-checking and production bundling, run `npm install` and `npm run build` in `apps/desktop`. To run Git hooks manually, use `uv run pre-commit run --all-files`.
 
 ## Contributing and project status
 

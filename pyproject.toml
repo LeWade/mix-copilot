@@ -22,6 +22,7 @@ dev = [
     "mypy>=1.15,<2.0",
     "pre-commit>=4.2,<5.0",
     "pytest>=8.3,<9.0",
+    "pytest-cov>=6.0,<7.0",
     "httpx>=0.28,<1.0",
     "ruff>=0.11,<1.0",
 ]
@@ -45,6 +46,14 @@ warn_unreachable = true
 testpaths = ["apps/backend/tests", "packages/dsp/tests"]
 pythonpath = ["apps/backend/src", "packages"]
 addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["mix_copilot_backend", "dsp"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
 
 [tool.setuptools]
 packages = ["mix_copilot_backend", "dsp"]

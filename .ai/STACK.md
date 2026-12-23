@@ -5,8 +5,9 @@
 - Python 3.13 or newer, declared in `pyproject.toml`.
 - uv for dependency resolution, environments, and command execution.
 - FastAPI for the HTTP API and Uvicorn for local serving.
-- Ruff for linting and formatting, mypy in strict mode for static typing, pytest for tests, and pre-commit for local hooks.
+- Ruff for linting and formatting, mypy in strict mode for static typing, pytest with pytest-cov for tests and coverage, and pre-commit for local hooks.
 - Setuptools is the PEP 517 build backend for the installable backend package.
+- The root Makefile provides repeatable install, lint, typecheck, test, check, and format commands.
 
 ## Desktop
 
