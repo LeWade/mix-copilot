@@ -1,6 +1,6 @@
 # Mix Copilot
 
-Mix Copilot is a desktop application with a Python API backend and an initial DSP library. The DSP package includes WAV loading, NumPy FFT and spectrum analysis, amplitude and BS.1770 LUFS measurements, and Butterworth filters. Oversampled true peak, Loudness Range, and multichannel processing remain unimplemented. Product and subsystem documents in `docs/` are Draft.
+Mix Copilot is a desktop application with a Python API backend and an initial DSP library. The DSP package includes WAV loading, NumPy FFT and spectrum analysis, amplitude and BS.1770 loudness and true-peak measurements, and Butterworth filters. Loudness Range and multichannel processing remain unimplemented. Product and subsystem documents in `docs/` are Draft.
 
 ## Repository layout
 
@@ -20,12 +20,13 @@ DSP implementation and module relationships are described in [DSP_ARCHITECTURE.m
 - Analyze frequency bins, magnitude, and phase using the shared FFT engine.
 - Analyze offline or streaming float32/float64 mono/stereo spectra with configurable FFT windows, overlap, dB conversion, phase, peak bins, and exponential averaging.
 - Measure sample peak, provisional true peak, RMS, and linear crest factor.
+- Measure BS.1770 oversampled true peak with 4x or 8x polyphase FIR interpolation for mono/stereo float32 or float64 audio, offline or across streaming blocks.
 - Measure integrated, short-term, and momentary LUFS for mono/stereo at 44.1, 48, 88.2, and 96 kHz.
 - Design and apply Butterworth filters and typed multi-band parametric EQ to mono or stereo, including stateful block-by-block IIR processing.
 - Compress mono/stereo audio with configurable peak/RMS detection, knee, linked or dual-mono channels, lookahead, makeup gain, dry/wet mix, and bypass.
 - Limit mono/stereo sample peaks with configurable ceiling, threshold, linked or dual-mono operation, lookahead, bypass, and gain-reduction metering.
 
-The current DSP implementation does not provide oversampled true peak, Loudness Range, resampling, or multichannel processing. See [docs/DSP_SPEC.md](docs/DSP_SPEC.md) for implemented contracts and limitations.
+The legacy aggregate loudness result and limiter do not yet use oversampled true-peak readings. Loudness Range, resampling, and multichannel processing are also unavailable. See [docs/DSP_SPEC.md](docs/DSP_SPEC.md) for implemented contracts and limitations.
 
 ## Prerequisites
 

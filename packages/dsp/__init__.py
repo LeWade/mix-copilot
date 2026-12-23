@@ -45,6 +45,7 @@ from .spectrum import (
 )
 from .spectrum import SpectrumAnalyzer as StreamingSpectrumAnalyzer
 from .spectrum_analyzer import SpectrumAnalyzer
+from .true_peak import TruePeakAnalysis, TruePeakMeter, TruePeakSettings
 from .types import (
     AudioFormat,
     AudioSamples,
@@ -117,6 +118,9 @@ __all__ = [
     "SpectrumSettings",
     "StreamingSpectrumAnalyzer",
     "StereoSamples",
+    "TruePeakAnalysis",
+    "TruePeakMeter",
+    "TruePeakSettings",
     "UnsupportedFormatError",
     "WindowSamples",
     "WindowFunction",

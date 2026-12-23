@@ -16,13 +16,13 @@ Status: Draft. Completed work below describes the current implementation; planne
 - [x] DSP-010 Compressor — stateful float32 mono/stereo dynamics with linked/dual-mono detection, knee, lookahead, mix, makeup, and bypass.
 - [x] DSP-011 Limiter — stateful sample-peak brickwall limiting with ceiling protection, lookahead, and linked/dual-mono modes.
 - [x] DSP-012 Spectrum Analyzer — dtype-preserving offline and overlapping streaming FFT analysis with optional exponential magnitude averaging.
+- [x] DSP-013 True Peak Meter — BS.1770 Annex 2 polyphase FIR oversampling with sample and inter-sample peak reporting for mono/stereo streams.
 
 ## Proposed next work
 
-1. Implement oversampling-based true-peak measurement; the current value is the sample peak.
-2. Decide and implement consistent multichannel support. The current loader can read channel counts beyond two, while FFT, spectrum analysis, loudness, filters, and LUFS accept mono or stereo.
-3. Define resampling and channel-conversion requirements before adding those operations.
-4. Establish reference audio fixtures, accuracy tolerances, performance budgets, and cross-platform validation for DSP outputs.
+1. Decide and implement consistent multichannel support. The current loader can read channel counts beyond two, while FFT, spectrum analysis, loudness, filters, and LUFS accept mono or stereo.
+2. Define resampling and channel-conversion requirements before adding those operations.
+3. Establish reference audio fixtures, accuracy tolerances, performance budgets, and cross-platform validation for DSP outputs.
 
 ## Current boundaries
 
@@ -31,6 +31,6 @@ Status: Draft. Completed work below describes the current implementation; planne
 - `FilterDesigner.apply` is zero-phase offline filtering; `FilterProcessor` is causal and preserves state across streaming blocks.
 - `ParametricEQ` cascades stateful IIR processors for enabled bands and preserves state across blocks.
 - Non-rectangular FFT windows are lossy; IFFT returns the windowed signal.
-- Loudness metrics aggregate all samples across channels. True Peak is not oversampled.
+- Loudness metrics aggregate all samples across channels. `LoudnessAnalyzer` retains its provisional sample-peak value; `TruePeakMeter` separately performs BS.1770 oversampling.
 - Loudness Range, resampling, and processing layouts beyond mono and stereo are not implemented.
-- Limiter ceiling protection is sample-peak only; oversampled inter-sample peak protection is not implemented.
+- Limiter ceiling protection is sample-peak only; oversampled inter-sample peak protection is not connected to the limiter.

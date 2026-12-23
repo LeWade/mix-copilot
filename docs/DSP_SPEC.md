@@ -30,6 +30,10 @@ This specification records the implemented DSP surface and its current limitatio
 
 `LUFSAnalyzer.analyze(samples, sample_rate)` returns a typed `LUFSAnalysis` with integrated, short-term, and momentary LUFS plus sample rate and channel layout. It applies the BS.1770 K-weighting biquads and supports 44.1, 48, 88.2, and 96 kHz. Momentary uses a 400 ms window, short-term uses 3 seconds, and integrated loudness uses 400 ms blocks with 75% overlap, a -70 LUFS absolute gate, and a -10 LU relative gate. Inputs shorter than a momentary or short-term window use all available frames for that reading. Silence or a measurement with no blocks above the absolute gate returns negative infinity. LRA and multichannel input are not supported.
 
+### True-peak metering
+
+`TruePeakSettings(sample_rate, oversampling_factor=4, channels=1)` accepts sample rates of 44.1, 48, 88.2, or 96 kHz, oversampling factors 4 or 8, and one or two channels. `TruePeakMeter.process(samples)` resets and analyzes a complete signal including the FIR tail. `process_block(samples)` processes consecutive blocks and returns cumulative stream readings while retaining interpolation history; call `reset()` to clear state. Input accepts float32 or float64 mono `(frames,)` and configured mono/stereo `(frames, channels)` data; input dtype and channel count must remain consistent within a stream. `TruePeakAnalysis` reports linear sample and true peak values and their dBFS equivalents. Silence reports negative infinity in dBFS. The 4x interpolation path uses the order-48, four-phase FIR coefficients specified in ITU-R BS.1770 Annex 2; 8x uses a windowed-sinc polyphase FIR. This meter is independent of the legacy `LoudnessAnalyzer.true_peak` field and is not yet wired into limiter protection.
+
 ### Filters
 
 `FilterDesigner` designs Butterworth LowPass, HighPass, and BandPass filters and parametric biquad responses from `FilterSpec`. Parametric filter types include bell, low/high shelf, EQ low/high pass, notch, and all-pass, with `gain_db` and `q` parameters. Coefficients use second-order sections. Frequencies must be strictly between zero and Nyquist; band-pass cutoffs must satisfy `low < high`. `FilterDesigner.apply` uses zero-phase `scipy.signal.sosfiltfilt`, keeps channels independent, and preserves shape and float32 dtype. Inputs shorter than SciPy's padding requirement raise `FilterApplicationError`.
@@ -62,4 +66,4 @@ The public package surface is exported by `packages/dsp/__init__.py`. Current pu
 
 ## Open questions
 
-True-peak oversampling, LRA, multichannel processing, resampling, magnitude normalization, and cross-platform performance remain open work.
+LRA, multichannel processing, resampling, magnitude normalization, and cross-platform performance remain open work. The separate oversampled true-peak meter is implemented; the legacy aggregate loudness result and limiter have not been migrated to use it.
