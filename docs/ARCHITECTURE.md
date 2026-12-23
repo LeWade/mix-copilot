@@ -1,5 +1,39 @@
 # Architecture
 
-The repository is organized as a monorepo. `apps/backend` contains a FastAPI service; `apps/desktop` contains a Tauri 2 shell with a React and TypeScript frontend. `packages` holds future shared Python or frontend packages. Top-level `profiles`, `prompts`, `tasks`, and `docs` hold project data and specifications.
+Status: Draft
 
-The backend exposes a root identity endpoint. The desktop currently renders a static application title. No DSP or AI execution logic is included.
+## Purpose and scope
+
+Describe the system boundaries and deployment shape. Current repository behavior is limited to the API identity endpoint and a static desktop shell.
+
+## Context and actors
+
+System context, users, external systems, trust boundaries, and expected data flows.
+
+## Repository and components
+
+The monorepo contains `apps/backend` (FastAPI) and `apps/desktop` (Tauri 2, React, TypeScript). `packages/` reserves locations for AI, core, DSP, rules, schemas, and shared code. `docs/`, `profiles/`, `prompts/`, and `tasks/` hold project material.
+
+## Runtime and deployment views
+
+Process boundaries, local development, packaged desktop operation, and any future service deployment model.
+
+## Interfaces and dependency direction
+
+API contracts, package boundaries, serialization formats, and permitted dependency directions.
+
+## Data and privacy
+
+Data classification, storage, lifecycle, local processing, external data transfer, and consent expectations.
+
+## Security and permissions
+
+Threat assumptions, authentication needs, secrets handling, Tauri capabilities, and least-privilege requirements.
+
+## Reliability and observability
+
+Failure handling, diagnostics, logging, metrics, and recovery requirements.
+
+## Architecture decisions and open questions
+
+Links to decisions, constraints, and questions requiring resolution before implementation.

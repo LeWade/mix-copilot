@@ -1,22 +1,39 @@
 # Mix Copilot
 
-Mix Copilot is a desktop application with a Python API backend. The initial project foundation contains no audio processing or DSP implementation.
+Mix Copilot is a desktop application with a Python API backend. This repository currently provides the application shells and development foundation. Audio processing, DSP, rule-engine behavior, and LLM integration are not implemented. Product and subsystem documents in `docs/` are Draft.
 
-## Requirements
+## Repository layout
+
+- `apps/backend/` — FastAPI service and API tests.
+- `apps/desktop/` — Tauri 2 shell with React and TypeScript.
+- `packages/` — reserved package boundaries for AI, core, DSP, rules, schemas, and shared code.
+- `docs/` — product and architecture specifications.
+- `.ai/` — repository guidance for coding agents.
+
+## Prerequisites
 
 - Python 3.13
 - [uv](https://docs.astral.sh/uv/)
-- Node.js 20 or newer with npm
+- Node.js 20 or newer with npm (CI uses Node.js 22)
 - Rust stable and the platform prerequisites required by [Tauri](https://tauri.app/start/prerequisites/)
+- Docker and the Docker Compose plugin, only for the containerized backend
 
-## Run locally
+## Run the backend locally
 
 ```sh
 uv sync --all-groups
 uv run uvicorn mix_copilot_backend.main:app --reload --app-dir apps/backend/src
 ```
 
-In a second terminal:
+The root endpoint at `http://127.0.0.1:8000/` returns:
+
+```json
+{"name":"Mix Copilot","version":"0.1.0"}
+```
+
+## Run the desktop locally
+
+From the desktop directory:
 
 ```sh
 cd apps/desktop
@@ -24,7 +41,15 @@ npm install
 npm run tauri dev
 ```
 
-The API health endpoint is available at `http://127.0.0.1:8000/`.
+## Run the backend with Docker
+
+From the repository root:
+
+```sh
+docker compose up --build
+```
+
+The API is exposed on port `8000`.
 
 ## Development checks
 
@@ -36,4 +61,8 @@ uv run pytest
 uv run pre-commit run --all-files
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance.
+For frontend type-checking and production bundling, run `npm install` and `npm run build` in `apps/desktop`.
+
+## Contributing and project status
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance, [ROADMAP.md](ROADMAP.md) for planned stages, and [BACKLOG.md](BACKLOG.md) for candidate work. Read [.ai/AGENTS.md](.ai/AGENTS.md) before making repository changes. Specifications marked Draft are not implemented contracts.
