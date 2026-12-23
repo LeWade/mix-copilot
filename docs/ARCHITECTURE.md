@@ -4,7 +4,7 @@ Status: Draft
 
 ## Purpose and scope
 
-Describe the system boundaries and deployment shape. Current repository behavior includes the API identity endpoint, a static desktop shell, and a WAV loader that decodes supported files to float32 samples. Analysis and processing algorithms are not implemented.
+Describe the system boundaries and deployment shape. Current repository behavior includes the API identity endpoint, a static desktop shell, and a DSP package for WAV loading, FFT/spectrum analysis, amplitude metrics, and Butterworth filters. See [DSP_ARCHITECTURE.md](../DSP_ARCHITECTURE.md) for DSP module relationships and limitations.
 
 ## Context and actors
 

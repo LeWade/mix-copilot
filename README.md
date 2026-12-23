@@ -1,15 +1,27 @@
 # Mix Copilot
 
-Mix Copilot is a desktop application with a Python API backend. This repository currently provides the application shells and development foundation. Audio analysis and processing, rule-engine behavior, and LLM integration are not implemented. Product and subsystem documents in `docs/` are Draft.
+Mix Copilot is a desktop application with a Python API backend and an initial DSP library. The DSP package includes WAV loading, NumPy FFT and spectrum analysis, amplitude loudness metrics, and Butterworth filters. LUFS, oversampled true peak, and multichannel processing remain unimplemented. Product and subsystem documents in `docs/` are Draft.
 
 ## Repository layout
 
 - `apps/backend/` — FastAPI service and API tests.
 - `apps/desktop/` — Tauri 2 shell with React and TypeScript.
-- `packages/dsp/` — the importable `dsp` package with WAV loading, NumPy-backed audio sample and spectrum type aliases, and DSP enums.
+- `packages/dsp/` — the importable `dsp` package with WAV loading, typed audio/spectrum structures, FFT/IFFT, spectrum and loudness analysis, and Butterworth filters.
 - Other `packages/` directories — reserved package boundaries for AI, core, rules, schemas, and shared code.
 - `docs/` — product and architecture specifications.
 - `.ai/` — repository guidance for coding agents.
+
+DSP implementation and module relationships are described in [DSP_ARCHITECTURE.md](DSP_ARCHITECTURE.md). Completed DSP tasks and proposed next work are listed in [DSP_ROADMAP.md](DSP_ROADMAP.md).
+
+## DSP capabilities
+
+- Load supported WAV PCM and floating-point files as float32 samples with source metadata.
+- Compute one-sided mono/stereo real FFTs and inverse transforms with Hann, Hamming, Blackman, or rectangular windows.
+- Analyze frequency bins, magnitude, and phase using the shared FFT engine.
+- Measure sample peak, provisional true peak, RMS, and linear crest factor.
+- Design and apply Butterworth low-pass, high-pass, and band-pass filters independently to mono or stereo channels.
+
+The current DSP implementation does not provide LUFS, oversampled true peak, resampling, or multichannel processing. See [docs/DSP_SPEC.md](docs/DSP_SPEC.md) for implemented contracts and limitations.
 
 ## Prerequisites
 

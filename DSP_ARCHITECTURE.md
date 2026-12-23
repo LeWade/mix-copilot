@@ -1,0 +1,52 @@
+# DSP Architecture
+
+Status: Draft. This document describes the current implementation in `packages/dsp/`.
+
+## Package structure
+
+- `types.py` — public NumPy array aliases, format/layout/window enums, and typed result dataclasses.
+- `audio_loader.py` — WAV decoding through SoundFile and source metadata.
+- `fft.py` — window creation and one-sided real FFT/IFFT through NumPy.
+- `spectrum_analyzer.py` — spectrum result facade over `FFTEngine`.
+- `loudness.py` — aggregate amplitude metrics.
+- `filters.py` — Butterworth filter design/application through `scipy.signal`.
+- `__init__.py` — supported package-level public exports.
+
+## Data flow
+
+```text
+WAV path
+  -> AudioLoader.load
+  -> AudioFile(samples: float32 frames x channels, metadata)
+  -> FFTEngine.fft -> Spectrum
+       -> SpectrumAnalyzer.analyze -> SpectrumAnalysis
+       -> FFTEngine.ifft
+
+float32 mono/stereo samples
+  -> LoudnessAnalyzer -> LoudnessAnalysis
+
+FilterSpec
+  -> FilterDesigner.design -> SciPy Butterworth SOS
+  -> FilterDesigner.apply(samples, spec) -> same-shape float32 samples
+```
+
+## Contracts and relationships
+
+`AudioSamples`, `MonoSamples`, `StereoSamples`, and spectral aliases are NumPy arrays. Aliases communicate dtype and role but do not encode dimensional shape in the type system. Runtime checks enforce float32 input and mono/stereo channel layouts in processing modules.
+
+`AudioLoader` currently returns samples in `(frames, channels)` order, including mono as one column. FFT, analyzer, loudness, and filters accept one-dimensional mono, `(frames, 1)` mono, and `(frames, 2)` stereo, preserving the input shape where they return samples.
+
+`FFTEngine` owns windowing and Fourier transforms. `SpectrumAnalyzer` calls that engine and selects the frequency, magnitude, and phase fields; it does not duplicate FFT implementation. For `n` input frames, the real transform has `n // 2 + 1` bins. Spectral magnitude is currently raw, unnormalized FFT magnitude.
+
+The FFT engine uses float32 samples, complex64 coefficients, and float32 frequency, magnitude, and phase arrays. Rectangular-window FFT/IFFT restores the source within float32 precision. Other windows return the windowed signal after IFFT because windowing is lossy.
+
+`LoudnessAnalyzer` computes aggregate sample peak, RMS, and linear crest factor over all samples and channels. Its true-peak field currently equals sample peak; oversampling is not implemented. LUFS is not implemented.
+
+`FilterDesigner` validates `FilterSpec`, designs Butterworth SOS coefficients with `scipy.signal.butter`, then applies `scipy.signal.sosfiltfilt` along axis 0 so stereo channels are filtered independently. Output dtype and shape match the input. Very short inputs may fail the zero-phase padding requirement with `FilterApplicationError`.
+
+## Current limitations
+
+- Processing modules support mono and stereo; multichannel processing is not implemented.
+- Only WAV file loading is supported. Resampling and channel conversion are not provided.
+- True Peak oversampling and LUFS metering are not implemented.
+- Magnitude normalization and window-compensated spectral amplitudes are not provided.

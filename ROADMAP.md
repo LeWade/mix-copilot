@@ -2,9 +2,9 @@
 
 Status: Draft. This roadmap is an ordering aid, not a release commitment.
 
-## Foundation — current
+## Foundation — complete
 
-Establish repository conventions, API and desktop shells, documentation, and continuous integration. Current code is a scaffold; the endpoint returns application identity and the desktop displays its name.
+Repository conventions, API and desktop shells, development documentation, and continuous integration are established. The API returns application identity and the desktop displays its name.
 
 ## Product definition — planned
 
@@ -18,9 +18,9 @@ Define stable API and package contracts, error handling, configuration, observab
 
 Specify and validate rule-based and AI-assisted recommendations before implementing them. Establish explainability and user control requirements.
 
-## Audio processing — planned
+## DSP foundation — initial scope complete
 
-Define input formats, analysis and processing requirements, performance budgets, and validation strategy before building DSP functionality.
+DSP-001 through DSP-006 provide core audio types, WAV loading, FFT/IFFT, spectrum analysis, amplitude loudness metrics, and Butterworth filters. See [DSP_ROADMAP.md](DSP_ROADMAP.md) for current limits and proposed next work.
 
 ## Release readiness — planned
 
