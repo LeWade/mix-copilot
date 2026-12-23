@@ -20,6 +20,7 @@ Status: Draft. Completed work below describes the current implementation; planne
 - [x] DSP-014 Loudness Normalizer — target-LUFS gain staging with true-peak ceiling enforcement, optional limiter use, and offline/streaming operation.
 - [x] DSP-015 Oversampling Engine — stateful polyphase FIR interpolation and decimation with mono/stereo float32/float64 support.
 - [x] DSP-016 Master Bus Pipeline — ordered composition of input/output gain, EQ, compressor, limiter, loudness normalization, and analysis stages.
+- [x] DSP-017 End-to-End Validation — deterministic integration and regression coverage for program material, complete master chains, streaming, and numerical safety.
 
 ## Proposed next work
 

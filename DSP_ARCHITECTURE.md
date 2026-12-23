@@ -115,4 +115,8 @@ The FFT engine uses float32 samples, complex64 coefficients, and float32 frequen
 - Processing modules support mono and stereo; multichannel processing is not implemented.
 - Only WAV file loading is supported. Resampling and channel conversion are not provided.
 - Loudness Range (LRA) is not implemented. Streaming normalization is per block; it does not calculate a cumulative programme-integrated LUFS value.
+
+## End-to-end validation
+
+`packages/dsp/tests/test_end_to_end.py` exercises the composed master pipeline with empty and full chains, individual processing stages, streaming and offline calls, mono/stereo and float32/float64 signals, oversampling, representative program material, gain extremes, and deterministic reset behavior. The suite validates output finiteness, shape, dtype, limiter sample ceiling, normalizer true-peak ceiling, LUFS target tolerance, and reported oversampling delay. LRA remains explicitly unavailable and is asserted as a placeholder rather than inferred.
 - Magnitude normalization and window-compensated spectral amplitudes are not provided.
