@@ -27,7 +27,7 @@ MagnitudeSpectrum = NDArray[np.float32]
 PhaseSpectrum = NDArray[np.float32]
 
 
-class AudioFormat(str, Enum):
+class AudioFormat(str, Enum):  # noqa: UP042 -- preserve public enum string behavior
     """Sample encoding of an audio stream or file representation.
 
     Members are ``PCM16`` (signed 16-bit integer PCM), ``PCM24`` (signed
@@ -44,7 +44,7 @@ class AudioFormat(str, Enum):
     FLOAT64 = "float64"
 
 
-class ChannelLayout(str, Enum):
+class ChannelLayout(str, Enum):  # noqa: UP042 -- preserve public enum string behavior
     """High-level channel-count category: ``MONO``, ``STEREO``, or
     ``MULTICHANNEL`` for one, two, or more than two channels, respectively.
     """
@@ -54,7 +54,7 @@ class ChannelLayout(str, Enum):
     MULTICHANNEL = "multichannel"
 
 
-class WindowFunction(str, Enum):
+class WindowFunction(str, Enum):  # noqa: UP042 -- preserve public enum string behavior
     """Window families available to future spectral interfaces.
 
     ``HANN``, ``HAMMING``, and ``BLACKMAN`` name their corresponding cosine

@@ -3,7 +3,7 @@
 import numpy as np
 from numpy.typing import NDArray
 
-from mix_copilot_dsp import (
+from dsp import (
     AudioFormat,
     AudioSamples,
     ChannelLayout,
