@@ -12,6 +12,7 @@ Status: Draft. This document describes the current implementation in `packages/d
 - `filters.py` — Butterworth filter design/application through `scipy.signal`.
 - `filter_processor.py` — stateful causal SOS IIR processing for mono/stereo offline calls or consecutive blocks.
 - `parametric_eq.py` — typed EQ-band configuration composed from `FilterDesigner` and `FilterProcessor`.
+- `compressor.py` — stateful mono/stereo dynamics processing with linked or dual-mono detectors and optional lookahead.
 - `__init__.py` — supported package-level public exports.
 
 ## Data flow
@@ -38,6 +39,10 @@ SciPy SOS coefficients
 EQBand definitions
   -> ParametricEQ builds FilterSpec per enabled band
   -> FilterDesigner.design -> FilterProcessor cascade -> same-shape float32 samples
+
+CompressorSettings
+  -> Compressor(sample_rate, settings)
+  -> process(streaming_block) -> float32 block + CompressorAnalysis
 ```
 
 ## Contracts and relationships
@@ -59,6 +64,8 @@ The FFT engine uses float32 samples, complex64 coefficients, and float32 frequen
 `FilterProcessor` accepts the same SOS coefficients from `FilterDesigner.design` and applies causal `scipy.signal.sosfilt`. It retains delay state between calls, so processing consecutive blocks matches one call over the concatenated signal. Mono/stereo channels have independent state. Input channel count cannot change until `reset`; `process_offline` resets before processing a complete signal. The processor validates finite coefficients and rejects sections with poles on or outside the unit circle.
 
 `ParametricEQ` maps bell, shelf, pass, notch, and all-pass `EQBand` models to `FilterSpec`, designs each enabled band's SOS coefficients through `FilterDesigner`, and cascades `FilterProcessor` instances. Each band has independent retained state; disabled bands are omitted, and an empty configuration returns a float32 copy of the input. EQ processing preserves input shape and supports mono/stereo.
+
+`Compressor` maintains attack/release detector envelopes and an optional preallocated lookahead delay ring between blocks. It supports peak or RMS detection, soft or hard knee, stereo-linked or dual-mono gain, makeup gain, dry/wet blend, and bypass. Processing uses scalar per-frame work and one output allocation per block; it does not clamp samples, so float headroom is preserved. `CompressorAnalysis` reports block input/output peak and RMS plus maximum and mean gain reduction.
 
 ## Current limitations
 

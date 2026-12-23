@@ -13,6 +13,7 @@ Status: Draft. Completed work below describes the current implementation; planne
 - [x] DSP-007 LUFS Meter — BS.1770 K-weighted integrated, short-term, and momentary loudness for mono and stereo at common sample rates.
 - [x] DSP-008 IIR Processing Engine — stateful causal SOS filtering for offline and streaming mono/stereo blocks.
 - [x] DSP-009 Parametric EQ Engine — typed multi-band bell, shelf, pass, notch, and all-pass EQ composed from filter design and processing.
+- [x] DSP-010 Compressor — stateful float32 mono/stereo dynamics with linked/dual-mono detection, knee, lookahead, mix, makeup, and bypass.
 
 ## Proposed next work
 

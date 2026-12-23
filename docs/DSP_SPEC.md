@@ -34,9 +34,13 @@ This specification records the implemented DSP surface and its current limitatio
 
 `ParametricEQ(sample_rate, bands)` accepts an ordered sequence of `EQBand(type, frequency, gain_db, q, enabled)` definitions. It builds `FilterSpec` values and composes `FilterDesigner.design` with stateful `FilterProcessor` instances for each enabled band. `EQBandType` supports Bell, LowShelf, HighShelf, LowPass, HighPass, Notch, and AllPass. `process(samples)` cascades active bands, preserves mono/stereo layout, shape, and float32 dtype, and retains each band's state across calls. Disabled bands are omitted; zero enabled bands bypass with an unchanged copy. `reset()` clears all band state.
 
+### Dynamics processing
+
+`Compressor(sample_rate, settings)` accepts `CompressorSettings` and processes float32 mono/stereo blocks with persistent detector and lookahead state. Settings include threshold, ratio, attack/release seconds, makeup gain, dry/wet mix, hard/soft knee and knee width, peak/RMS detector, stereo-linked/dual-mono mode, optional lookahead seconds, and bypass. `process(samples)` returns same-shape float32 output; `process_with_analysis(samples)` additionally returns `CompressorAnalysis` for the block. `reset()` clears envelope and delay state. Bypass is sample-transparent. The processor does not hard-clip output; float32 values may exceed unity to retain headroom. It allocates one output block per call and uses no temporary arrays in its per-sample loop.
+
 ## Quality and performance
 
-Unit tests cover WAV input cases, FFT/IFFT, windows, spectral peaks and dimensions, loudness metrics, silence, Butterworth and parametric filter responses, IIR impulse response, streaming block equivalence, state continuity, mono/stereo parity, EQ bypass/cascade/reset/determinism, and numerical stability. Reference quality targets, performance budgets, and large-file memory requirements remain to be specified.
+Unit tests cover WAV input cases, FFT/IFFT, windows, spectral peaks and dimensions, loudness metrics, silence, Butterworth and parametric filter responses, IIR impulse response, streaming block equivalence, state continuity, mono/stereo parity, EQ bypass/cascade/reset/determinism, compressor detector/knee/link/lookahead/bypass and block behavior, and numerical stability. Reference quality targets, performance budgets, and large-file memory requirements remain to be specified.
 
 ## Errors and edge cases
 

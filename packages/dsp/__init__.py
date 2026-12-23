@@ -9,6 +9,13 @@ from .audio_loader import (
     Metadata,
     UnsupportedFormatError,
 )
+from .compressor import (
+    Compressor,
+    CompressorAnalysis,
+    CompressorSettings,
+    DetectorMode,
+    KneeType,
+)
 from .fft import FFTEngine, create_window
 from .filter_processor import (
     FilterProcessor,
@@ -56,6 +63,10 @@ __all__ = [
     "AudioSamples",
     "ChannelLayout",
     "ComplexSpectrum",
+    "Compressor",
+    "CompressorAnalysis",
+    "CompressorSettings",
+    "DetectorMode",
     "EmptyAudioError",
     "EQBand",
     "EQBandType",
@@ -75,6 +86,7 @@ __all__ = [
     "LoudnessAnalyzer",
     "LUFSAnalysis",
     "LUFSAnalyzer",
+    "KneeType",
     "InvalidFilterSpecError",
     "InvalidFilterCoefficientsError",
     "MagnitudeSpectrum",
