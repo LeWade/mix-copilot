@@ -11,6 +11,10 @@ Array aliases:
 * ``ComplexSpectrum`` contains complex64 FFT coefficients, and
   ``WindowSamples`` contains float32 window coefficients.
 * ``Spectrum`` groups one-sided FFT coefficients and their typed metadata.
+* ``SpectrumAnalysis`` groups the frequency axis, magnitude, phase, and layout
+  metadata presented by the spectrum analyzer.
+* ``SpectrumAnalysis`` groups the frequency axis, magnitude, phase, and layout
+  metadata presented by the spectrum analyzer.
 
 All aliases are NumPy ``NDArray`` types. Audio, frequency, magnitude, phase,
 and window arrays use ``numpy.float32``; complex FFT coefficients use
@@ -97,6 +101,24 @@ class Spectrum:
     original_shape: tuple[int, ...]
 
 
+@dataclass(frozen=True, slots=True)
+class SpectrumAnalysis:
+    """Typed magnitude, phase, and frequency-axis analysis result.
+
+    Frequency bins have shape ``(bins,)``. Magnitude and phase have shape
+    ``(bins, channels)``; mono has one channel column and stereo has two.
+    ``fft_size`` is the number of input frames used by the FFT engine.
+    """
+
+    frequency_bins: FrequencyBins
+    magnitude: MagnitudeSpectrum
+    phase: PhaseSpectrum
+    sample_rate: int
+    fft_size: int
+    channel_layout: ChannelLayout
+    window: WindowFunction
+
+
 __all__ = [
     "AudioFormat",
     "AudioSignal",
@@ -108,6 +130,7 @@ __all__ = [
     "MonoSamples",
     "PhaseSpectrum",
     "Spectrum",
+    "SpectrumAnalysis",
     "StereoSamples",
     "WindowSamples",
     "WindowFunction",

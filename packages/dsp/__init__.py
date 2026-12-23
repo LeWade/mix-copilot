@@ -10,6 +10,7 @@ from .audio_loader import (
     UnsupportedFormatError,
 )
 from .fft import FFTEngine, create_window
+from .spectrum_analyzer import SpectrumAnalyzer
 from .types import (
     AudioFormat,
     AudioSamples,
@@ -21,6 +22,7 @@ from .types import (
     MonoSamples,
     PhaseSpectrum,
     Spectrum,
+    SpectrumAnalysis,
     StereoSamples,
     WindowFunction,
     WindowSamples,
@@ -44,6 +46,10 @@ __all__ = [
     "MonoSamples",
     "PhaseSpectrum",
     "Spectrum",
+    "SpectrumAnalysis",
+    "SpectrumAnalyzer",
+    "SpectrumAnalysis",
+    "SpectrumAnalyzer",
     "StereoSamples",
     "UnsupportedFormatError",
     "WindowSamples",
